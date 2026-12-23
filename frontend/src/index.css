@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+  body {
+    @apply bg-[#f3f5fc] text-[#0b1024] font-medium antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-extrabold tracking-tight text-[#080d24];
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Hero glowing arc background matching reference landing page */
+.hero-navy-bg {
+  background:
+    radial-gradient(ellipse 65% 55% at 72% 48%, rgba(0, 195, 255, 0.22) 0%, rgba(7, 15, 40, 0) 70%),
+    radial-gradient(ellipse 50% 45% at 18% 18%, rgba(14, 165, 233, 0.14) 0%, rgba(2, 8, 23, 0) 65%),
+    linear-gradient(135deg, #020817 0%, #05112c 52%, #030b1f 100%);
+}
+
+/* Dashboard airy soft lavender wave background matching reference dashboard */
+.dashboard-canvas-bg {
+  background:
+    radial-gradient(ellipse 45% 32% at 92% 4%, rgba(129, 140, 248, 0.18) 0%, rgba(243, 245, 252, 0) 70%),
+    radial-gradient(ellipse 38% 30% at 65% 0%, rgba(196, 181, 253, 0.14) 0%, rgba(243, 245, 252, 0) 70%),
+    #f3f5fc;
+}
+
+.glass-hero-card {
+  background: linear-gradient(145deg, rgba(10, 32, 68, 0.72), rgba(5, 18, 42, 0.65));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 224, 242, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 10, 30, 0.45), inset 0 0 24px rgba(14, 210, 235, 0.08);
+}
+
+.card-surface {
+  @apply bg-white rounded-2xl border border-slate-100/90 shadow-card;
+}
