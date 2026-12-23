@@ -206,10 +206,14 @@ const parseCreditReportText = (rawText) => {
   };
 };
 
-const extractMetricsFromPdf = async (filePath) => {
-  const dataBuffer = fs.readFileSync(filePath);
+const extractMetricsFromBuffer = async (dataBuffer) => {
   const parsed = await pdfParse(dataBuffer);
   return parseCreditReportText(parsed.text || '');
+};
+
+const extractMetricsFromPdf = async (filePath) => {
+  const dataBuffer = fs.readFileSync(filePath);
+  return extractMetricsFromBuffer(dataBuffer);
 };
 
 /**
@@ -338,4 +342,9 @@ const analyzeCreditData = ({
   };
 };
 
-module.exports = { extractMetricsFromPdf, parseCreditReportText, analyzeCreditData };
+module.exports = {
+  extractMetricsFromBuffer,
+  extractMetricsFromPdf,
+  parseCreditReportText,
+  analyzeCreditData,
+};

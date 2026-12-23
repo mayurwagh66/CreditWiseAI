@@ -1,0 +1,9 @@
+backend/.env
+frontend/.env
+backend/uploads
+node_modules
+frontend/node_modules
+backend/node_modules
+CreditWise_AI_Project_Report.pdf
+*.log
+.DS_Store

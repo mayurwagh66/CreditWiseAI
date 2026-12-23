@@ -5,7 +5,7 @@ const helmet = require('helmet');
 const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const { getDummyCreditReport } = require('./services/dummyCreditAPI');
-const { startReminderScheduler } = require('./services/reminderService');
+const { startReminderScheduler, runReminderSweep } = require('./services/reminderService');
 
 const authRoutes = require('./routes/authRoutes');
 const creditRoutes = require('./routes/creditRoutes');
@@ -19,17 +19,32 @@ const aiRoutes = require('./routes/aiRoutes');
 const challengeRoutes = require('./routes/challengeRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Security headers & CORS
 app.use(helmet({ crossOriginResourcePolicy: false }));
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((s) => s.trim());
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+if (process.env.VERCEL_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+}
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+}
 
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes(origin) || origin.startsWith('http://localhost:')) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:') ||
+        origin.endsWith('.vercel.app')
+      ) {
         return cb(null, true);
       }
       return cb(new Error('Origin not allowed by CORS policy.'));
@@ -61,6 +76,20 @@ app.get('/api/dummy-credit-report/:id', (req, res) => {
   });
 });
 
+// Vercel Cron endpoint for daily EMI reminder sweep (09:00 UTC)
+app.get('/api/cron/reminder-sweep', async (req, res, next) => {
+  try {
+    const cronSecret = process.env.CRON_SECRET;
+    if (cronSecret && req.headers.authorization !== `Bearer ${cronSecret}`) {
+      return res.status(401).json({ success: false, message: 'Unauthorized cron trigger.' });
+    }
+    const results = await runReminderSweep();
+    return res.json({ success: true, ...results, triggeredAt: new Date().toISOString() });
+  } catch (error) {
+    return next(error);
+  }
+});
+
 // Core REST API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/credit', creditRoutes);
@@ -80,11 +109,15 @@ app.use(errorHandler);
 const PORT = Number(process.env.PORT) || 5000;
 
 const startServer = async () => {
-  await connectDB();
-  startReminderScheduler();
-  app.listen(PORT, () => {
-    console.log(`CreditWise AI backend running on http://localhost:${PORT}`);
-  });
+  try {
+    await connectDB();
+    startReminderScheduler();
+    app.listen(PORT, () => {
+      console.log(`CreditWise AI backend running on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    process.exit(1);
+  }
 };
 
 if (require.main === module) {

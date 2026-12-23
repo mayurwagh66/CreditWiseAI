@@ -9,9 +9,13 @@ const Challenge = require('../models/Challenge');
 const FinancialGoal = require('../models/FinancialGoal');
 const User = require('../models/User');
 const { protect } = require('../middleware/authMiddleware');
-const { uploadReport, uploadDir } = require('../middleware/uploadMiddleware');
+const { uploadReport, uploadDir, isServerless } = require('../middleware/uploadMiddleware');
 const { getDummyCreditReport, listDemoReportProfiles } = require('../services/dummyCreditAPI');
-const { extractMetricsFromPdf, analyzeCreditData } = require('../services/creditAnalysisService');
+const {
+  extractMetricsFromBuffer,
+  extractMetricsFromPdf,
+  analyzeCreditData,
+} = require('../services/creditAnalysisService');
 const { explainCreditReport } = require('../services/aiService');
 const { sendHighUtilizationAlertEmail } = require('../services/reminderService');
 const { calculateCashFlowBuffer, calculateFinancialHealthIndicator, calculateUtilization } = require('../utils/creditCalculations');
@@ -119,14 +123,16 @@ router.post('/upload', protect, uploadReport.single('report'), async (req, res, 
     }
     const consented = req.body.userConsented === 'true' || req.body.userConsented === true;
     if (!consented) {
-      fs.unlink(req.file.path, () => {});
+      if (req.file.path && fs.existsSync(req.file.path)) fs.unlink(req.file.path, () => {});
       return res.status(400).json({
         success: false,
         message: 'Consent is required before processing an uploaded credit report.',
       });
     }
 
-    const extracted = await extractMetricsFromPdf(req.file.path);
+    const extracted = req.file.buffer
+      ? await extractMetricsFromBuffer(req.file.buffer)
+      : await extractMetricsFromPdf(req.file.path);
     const creditLimit = req.body.creditLimit ? Number(req.body.creditLimit) : extracted.creditLimit || 0;
     const outstandingBalance = req.body.outstandingBalance
       ? Number(req.body.outstandingBalance)
@@ -177,7 +183,7 @@ router.post('/upload', protect, uploadReport.single('report'), async (req, res, 
       aiSummary,
       uploadedFileMetadata: {
         originalName: req.file.originalname,
-        storedName: req.file.filename,
+        storedName: req.file.filename || (isServerless ? 'memory-processed' : ''),
         mimeType: req.file.mimetype,
         sizeBytes: req.file.size,
         uploadedAt: new Date(),
@@ -220,9 +226,9 @@ router.delete('/report/:id', protect, async (req, res, next) => {
     if (!report) {
       return res.status(404).json({ success: false, message: 'Credit report not found.' });
     }
-    if (report.uploadedFileMetadata?.storedName) {
+    if (report.uploadedFileMetadata?.storedName && report.uploadedFileMetadata.storedName !== 'memory-processed') {
       const target = path.join(uploadDir, path.basename(report.uploadedFileMetadata.storedName));
-      if (fs.existsSync(target)) fs.unlinkSync(target);
+      if (!isServerless && fs.existsSync(target)) fs.unlinkSync(target);
     }
     await report.deleteOne();
     return res.json({ success: true, message: 'Credit report deleted securely.' });
