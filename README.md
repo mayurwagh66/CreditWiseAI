@@ -2,44 +2,61 @@
 
 **Understand Your Credit. Improve Your Financial Future.**
 
-CreditWise AI is a full-stack MERN financial guidance platform that helps users understand their credit health, avoid costly credit mistakes, simulate real-world financial decisions, and follow structured improvement roadmaps.
+CreditWise AI is a full-stack MERN financial guidance platform that helps users understand their credit health, identify financial pressure early, avoid costly repayment mistakes, simulate decisions, and follow live data-driven improvement plans.
 
-> **Transparency Note:** Every financial calculation (utilization, EMI, minimum-due repayment loops, cash-flow stress, and rule-based loan readiness) runs deterministically on the backend. Google Gemini is used strictly to explain verified metrics and provide educational guidance. Simulated demo reports are clearly labeled `SIMULATED_DEMO` / `Simulated Sample PDF` and are never presented as official CIBIL, Experian, Equifax, or CRIF reports.
+> **Core Principle:** Every financial calculation (credit utilization, EMI, minimum-due repayment loops, cash-flow stress, rule-based loan readiness, dynamic goal progress, and 30-60-90 day program tracking) runs **deterministically on the backend**. **Google Gemini (`gemini-3.5-flash-lite`)** is called exclusively from the backend to explain verified numbers and provide educational guidance. Simulated demo reports are clearly labeled `SIMULATED_DEMO` / `Simulated Sample PDF` and are never presented as official CIBIL, Experian, Equifax, or CRIF reports.
 
 ---
 
 ## Core Modules & User Journeys
 
 ### Two Supported User Journeys
-- **Journey A — Existing Credit History:** Guided 3-step onboarding (`Choose Journey → Set up Profile → Get Insights`), PDF credit report upload (read-only, up to **10 MB**), manual entry, or clearly labeled simulated demo reports.
-- **Journey B — First-Time Credit Users (`First Credit Path`):** Never invents a fake bureau score. Displays **"No established credit history"** transparently alongside a financial readiness assessment and beginner credit lessons.
+- **Journey A — Existing Credit History:** Guided light 3-step onboarding (`1 Choose Journey → 2 Set up Profile → 3 Get Insights`) inside the app's tabs shell. Users can upload a credit report PDF (up to **10 MB**), enter values manually, or explore a clearly labeled `SIMULATED_DEMO` profile.
+- **Journey B — First-Time Credit Users (`First Credit Path`):** Never invents a bureau score. Displays **`No established credit history`** honestly alongside a cash-flow readiness index (`0–100`) and 6 beginner credit lessons.
 
-### 8 Main Modules
-1. **AI Credit Health Analyzer** (`/analyzer`) — Tabbed `Upload Report`, `Manual Entry`, and `Simulated Profile` interface with a `Your Data is Safe` security panel, semicircular `300–900` score gauge, `Single Report Snapshot` indicator (never draws a fake flat trend chart when history is absent), Credit Summary (`Total Credit Limit`, `Outstanding Balance`, exact `Credit Utilization %`, `Active Loans`, `Recent Enquiries`), `Debt / Limit Breakdown` donut, indicative weighted `Key Factors Affecting Your Score` bars, `AI Insights`, interactive `Recommended Actions`, extracted **Credit Accounts** table, and report history with secure deletion.
-2. **What-If Credit Health Simulator** (`/simulator`) — Interactive sliders for credit limit, current balance, repayment, and additional spend with a `30%` utilization benchmark bar chart.
-3. **AI Credit Risk Early Warning & Life Event Simulator** (`/risk-warning`) — Stress-tests 6 life events (income decrease, medical emergency, household emergency, new loan commitment, temporary income loss, expense increase) with Green / Amber / Red cash-flow indicators.
-4. **Minimum Due Trap Calculator** (`/minimum-due`) — Month-by-month repayment loop comparing Minimum Due, Fixed Monthly Payment, and Pay-in-Full, with unpayable-debt warnings, balance trajectory chart, and target debt-free payment calculator.
-5. **Apply or Wait? Loan Readiness Checker** (`/apply-or-wait`) — Transparent rule-based evaluation (`APPLY` / `FIX FIRST` / `WAIT`) with EMI-to-income ratio, factor breakdown cards, and multi-tenure comparison table.
-6. **Goal Mode — Credit Goal Planner** (`/goals`) — Month-by-month preparation roadmaps (Home Loan, Car Loan, Reduce Utilization, Build Habits, First Credit Card) with live task progress tracking.
-7. **Smart EMI & Payment Reminders** (`/emi-reminders`) — Track recurring EMIs and card bills with `node-cron` + `nodemailer` email alerts, overdue warnings, and an explicit confirmation dialog before marking any payment as paid.
-8. **AI Financial Coach & 30-60-90 Day Improvement Challenge** (`/ai-coach`, `/challenge`) — Interactive backend-only Gemini chat assistant (with verified educational fallback when `GEMINI_API_KEY` is blank), bold numbered coaching points, highlighted EMI/profile callouts, `Try asking` prompt chips, `Quick Actions` panel, live `Your Insights` snapshot, and a gamified 30-60-90 day task checklist with earned badges.
+### 8 Major Modules
+1. **AI Credit Health Analyzer (`/analyzer`)**
+   - Tabbed `Upload Report` (default), `Manual Entry`, and `Simulated Profile` interface with a **`Your Data is Safe`** security card and explicit consent checkbox.
+   - Semicircular `300–900` score gauge + **`Single Report Snapshot`** card when fewer than 2 historical readings exist (never fabricates flat trend charts).
+   - **Credit Summary**, exact **Credit Utilization %** (`Low`/`Medium`/`High` badge), **Debt / Limit Breakdown** donut, indicative weighted **Key Factors Affecting Your Score** bars, **AI Insights**, interactive **Recommended Actions**, **Extracted Credit Accounts** table, and **Saved Report History** with secure deletion (removes both DB record and physical PDF file).
+2. **What-If Credit Health Simulator (`/simulator`)**
+   - Interactive sliders & inputs for credit limit, current balance, repayment, and extra spend with a `30%` utilization benchmark bar chart.
+3. **AI Credit Risk Early Warning & Life Event Simulator (`/risk-warning`)**
+   - Stress-tests 6 real-world scenarios (*income decrease, medical expense, household emergency, new loan commitment, temporary income loss, expense increase*) with **Green / Amber / Red** cash-flow status indicators.
+4. **Minimum Due Trap Calculator (`/minimum-due`)**
+   - Month-by-month repayment loop comparing **Option A (Minimum Due)**, **Option B (Fixed Monthly Payment)**, and **Option C (Pay in Full)**. Includes unpayable-debt warnings (`payment <= monthly interest`), 50-year loop safety cap, balance trajectory chart, and target debt-free payment calculator.
+5. **Apply or Wait? Loan Readiness Checker (`/apply-or-wait`)**
+   - **Auto-syncs live from your uploaded report, EMIs, and assessment** (`Sync Profile` button).
+   - Transparent rule-based evaluation returning **`APPLY`**, **`FIX FIRST`**, or **`WAIT`** with factor breakdown cards, estimated EMI, EMI-to-income ratio, and multi-tenure comparison table.
+6. **Goal Mode — Dynamic Credit Goal Planner (`/goals`)**
+   - Supports 5 goal types: **Home Loan**, **Car Loan**, **Personal Loan**, **Credit Card Upgrade**, and **Higher Credit Score**.
+   - **Zero manual todo checkboxes & date-free roadmap:** Every step percentage (`Step 1` → `Step N`) computes **automatically** from your live MongoDB records (`CreditReport`, `EMI`, `FinancialAssessment`, `ScenarioSimulation`), displaying exact current vs. target values, **upcoming due counts**, smart action buttons (`Simulate Paydown →`, `Manage EMIs →`, `Run Stress Test →`, `Check Readiness →`), Timeline/List view toggle, Edit Goal modal, and **`Sync Live Progress`**.
+7. **Smart EMI & Payment Reminders + Email Alerts Facility (`/emi-reminders`)**
+   - Track EMIs and credit card bills with overdue warnings, explicit confirmation modal before marking any payment **`Paid`**, and a full **Nodemailer Email Alerts Facility**:
+     - **Upcoming Payment Reminder** (configurable `0–14` days before due date)
+     - **Overdue Payment Warning Alert** (urgent rose-red template when past due)
+     - **Payment Alert Digest** (HTML summary table via **`Send Alert Digest`**)
+     - **Automatic High-Utilization Alert** (sent non-blockingly when a newly uploaded/demo report exceeds **`50%`** utilization)
+   - Runs daily at **`09:00 AM`** via `node-cron` (plus manual **`Check Due Now`** button). Uses **Live SMTP** when configured in `backend/.env`, or automatically falls back to **Nodemailer Ethereal Test Preview Mode** with clickable browser preview URLs when SMTP credentials are unset.
+8. **AI Financial Coach & Credit Improvement Program (`/ai-coach`, `/challenge`)**
+   - **AI Financial Coach (`/ai-coach`):** Live **Google Gemini (`gemini-3.5-flash-lite`)** chat assistant (with verified educational fallback when `GEMINI_API_KEY` is blank), grounded strictly in backend-calculated facts. Includes an opt-in **`Profile context`** toggle (properly respects `contextShared: false` without falsely claiming no credit history), bold numbered coaching points, highlighted profile callouts, **`Try asking`** chips, **`Quick Actions`**, and live **`Your Insights`**.
+   - **Credit Improvement Program (`/challenge`):** Dynamic **30 / 60 / 90-Day** plan featuring 5 live KPI cards (including `prev → current` utilization change when multiple reports exist), 90-day overall progress bar, phase-specific dynamic action rows, grounded **AI Recommendation** card, and an **`Illustrative`** target score projection chart.
 
 ---
 
 ## UI & UX Highlights
-- **Landing Page:** Glowing deep-navy hero with orbital cyan arcs, laptop + mobile dashboard preview mockups, floating glass KPI cards, wave transition, 6-card **Our Powerful Features** grid, Journey A/B walkthrough, and demo preview modal.
-- **Dashboard & App Shell:** Deep-navy sidebar with active indigo/violet pill and bottom **Improve Your Credit in 90 Days** promo card, `Ctrl + K` quick search modal, notification dropdown, profile menu, crisp high-contrast `Plus Jakarta Sans` typography, steady hover states, and contained inner scrolling on chat & sidebar panels.
-- **Post-Registration Onboarding:** Clean light 3-step horizontal stepper inside the main app tabs shell with bespoke vector illustrations for both existing and first-time credit journeys.
-- **Responsive Design:** Adapts cleanly across desktop, laptop, tablet, and mobile viewports.
+- **Landing Page (`/`):** Dark glowing navy hero with orbital cyan arcs, laptop + mobile dashboard preview mockups, floating glass KPI cards, wave transition, 6-card **Our Powerful Features** grid, Journey A/B walkthrough, and demo preview modal.
+- **Dashboard & App Shell:** Deep-navy sidebar with active indigo/violet pill and bottom **Improve Your Credit in 90 Days** card, **`Ctrl + K`** quick command search, notification bell dropdown, profile menu, crisp high-contrast `Plus Jakarta Sans` typography, steady hover states, and contained inner scrolling.
+- **Responsive Design:** Smooth layout across desktop, laptop, tablet, and mobile viewports.
 
 ---
 
 ## Tech Stack
 
 - **Frontend:** React 18, Vite 6, Tailwind CSS, React Router DOM, Axios, Recharts, Lucide React, Framer Motion, React Hook Form
-- **Backend:** Node.js, Express.js, JWT, bcryptjs, Multer (10 MB PDF limit), `pdf-parse`, `node-cron`, Nodemailer, Helmet, `express-rate-limit`
-- **Database:** MongoDB & Mongoose
-- **AI:** Google Gemini API (`@google/genai`, called exclusively from the backend)
+- **Backend:** Node.js, Express.js, JWT, `bcryptjs`, Multer (`10 MB` PDF limit), `pdf-parse`, `node-cron`, Nodemailer, Helmet, `express-rate-limit`
+- **Database:** MongoDB & Mongoose (`9` collections)
+- **AI:** Google Gemini API (`@google/genai`, default model `gemini-3.5-flash-lite`, backend only)
 
 ---
 
@@ -48,27 +65,43 @@ CreditWise AI is a full-stack MERN financial guidance platform that helps users 
 ```text
 CreditWiseAI/
 ├── backend/
-│   ├── config/          # MongoDB connection & Gemini client
-│   ├── middleware/      # Auth (JWT), error handler, Multer PDF upload
-│   ├── models/          # Mongoose schemas (User, CreditReport, FinancialAssessment, EMI, FinancialGoal, Challenge, Recommendation, ScenarioSimulation, ChatHistory)
-│   ├── routes/          # Modular REST API routers
-│   ├── services/        # Deterministic analyzers, PDF parser, dummy bureau API, AI coach, reminders
-│   ├── utils/           # EMI, utilization, cash-flow buffer, and input validators
-│   ├── tests/           # Node test runner unit tests (calculations + PDF parsing)
+│   ├── config/
+│   │   ├── db.js                  # MongoDB connection
+│   │   └── gemini.js              # Google Gemini SDK client (gemini-3.5-flash-lite)
+│   ├── middleware/
+│   │   ├── authMiddleware.js      # JWT verification & role authorization
+│   │   ├── errorMiddleware.js     # Safe centralized error handler
+│   │   └── uploadMiddleware.js    # Multer PDF validation (10 MB limit)
+│   ├── models/                    # 9 Mongoose schemas (User, CreditReport, FinancialAssessment,
+│   │                              # Recommendation, EMI, FinancialGoal, Challenge, ScenarioSimulation, ChatHistory)
+│   ├── routes/                    # 10 REST API route modules
+│   ├── services/
+│   │   ├── aiService.js           # Grounded Gemini coach & report explainer (+ fallback)
+│   │   ├── creditAnalysisService.js # Universal PDF parser & deterministic analyzer
+│   │   ├── dummyCreditAPI.js      # Clearly labeled SIMULATED_DEMO bureau adapter
+│   │   ├── goalPlannerService.js  # Goal templates (incl. personal_loan, credit_card_upgrade)
+│   │   ├── goalProgressEngine.js  # Dynamic MongoDB-backed Goal Mode calculator
+│   │   ├── loanReadinessService.js # Apply or Wait? rule engine
+│   │   ├── reminderService.js     # Branded HTML email templates, SMTP/Ethereal & node-cron
+│   │   ├── repaymentCalculator.js # Minimum Due Trap monthly loop & target payoff
+│   │   └── riskSimulationService.js # 6 life-event cash-flow stress tests
+│   ├── utils/                     # Pure EMI, utilization, cash-flow & validation helpers
+│   ├── tests/calculations.test.js # 8 automated unit tests (math + PDF parser)
 │   ├── .env.example
 │   └── server.js
 ├── frontend/
-│   ├── public/          # Static assets (e.g., AI robot mascot)
+│   ├── public/ai-robot.jpg        # 3D AI coach mascot
 │   ├── src/
-│   │   ├── components/  # BrandLogo, CreditGauge, HealthRing, Illustrations
-│   │   ├── context/     # AuthContext, ToastContext
-│   │   ├── layouts/     # DashboardLayout (sidebar, Ctrl+K search, notifications, profile menu)
-│   │   ├── pages/       # Landing, Login, Register, Onboarding, Dashboard & all module pages
-│   │   ├── services/    # Axios API client with JWT interceptor
-│   │   ├── utils/       # INR currency, date, and greeting formatters
+│   │   ├── components/            # BrandLogo, CreditGauge, HealthRing, Illustrations
+│   │   ├── context/               # AuthContext, ToastContext
+│   │   ├── layouts/               # DashboardLayout (sidebar, Ctrl+K, notifications, profile menu)
+│   │   ├── pages/                 # Landing, Auth, Onboarding, Dashboard & all module pages
+│   │   ├── services/api.js        # Axios client with JWT interceptor
+│   │   ├── utils/formatters.js    # INR currency, date, greeting formatters
 │   │   ├── App.jsx
 │   │   └── index.css
 │   └── .env.example
+├── doc.md                         # Complete product, fintech domain & architecture spec
 ├── .gitignore
 └── README.md
 ```
@@ -79,14 +112,14 @@ CreditWiseAI/
 
 ### Prerequisites
 - Node.js 18+
-- MongoDB running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas connection string)
+- MongoDB running locally on `mongodb://127.0.0.1:27017` (or MongoDB Atlas URI)
 
 ### 1. Backend Setup
 ```bash
 cd backend
 npm install
 # Copy .env.example to .env and configure MONGODB_URI, JWT_SECRET, and optional GEMINI_API_KEY / SMTP_*
-npm test               # Runs 7 unit tests (calculations + PDF parser)
+npm test               # Runs all 8 unit tests (calculations + universal PDF parser)
 npm run dev            # Or: node server.js  -> http://localhost:5000
 ```
 
@@ -94,13 +127,13 @@ npm run dev            # Or: node server.js  -> http://localhost:5000
 ```bash
 cd frontend
 npm install
-npm run dev            # Starts Vite dev server -> http://127.0.0.1:5173
+npm run dev            # -> http://127.0.0.1:5173 (proxies /api -> localhost:5000)
 ```
 
-### Demo Account (Seeded Locally)
+### Seeded Demo Account (Local)
 - **Email:** `mayur.demo@creditwise.ai`
 - **Password:** `CreditWise2026!`
-- Preloaded with a clearly labeled `SIMULATED_DEMO` profile (`720` score, `60%` utilization, `Home Loan` goal, `₹8,000` demo EMI, and challenge progress).
+- Preloaded with a clearly labeled `SIMULATED_DEMO` profile (`720` score, `60%` utilization, `Home Loan` goal, `₹8,000` demo EMI, and challenge data).
 
 ---
 
@@ -113,26 +146,31 @@ npm run dev            # Starts Vite dev server -> http://127.0.0.1:5173
 | `CLIENT_URL` | Allowed frontend CORS origin (`http://localhost:5173`) |
 | `MONGODB_URI` | MongoDB local or Atlas connection URI |
 | `JWT_SECRET` | Strong random secret for signing JWT tokens |
-| `JWT_EXPIRES_IN` | JWT expiration window (`7d`) |
-| `GEMINI_API_KEY` | Optional Google Gemini API key (backend only; falls back to verified educational responses when unset) |
-| `GEMINI_MODEL` | Gemini model name (`gemini-2.5-flash`) |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | Optional SMTP credentials for Nodemailer email reminders (logs safely in dev dry-run mode when unset) |
-| `SMTP_FROM` | Sender address for reminder emails |
+| `JWT_EXPIRES_IN` | Token expiration (`7d`) |
+| `GEMINI_API_KEY` | Optional Google Gemini API key (backend only; falls back to educational guides when blank) |
+| `GEMINI_MODEL` | Gemini model name (`gemini-3.5-flash-lite`) |
+| `SMTP_HOST` | SMTP host (e.g., `smtp.gmail.com`, `smtp.office365.com`, `smtp.mail.yahoo.com`) |
+| `SMTP_PORT` | SMTP port (`587` for TLS, `465` for SSL) |
+| `SMTP_USER` | SMTP email username (leave blank to use Ethereal live preview mode in dev) |
+| `SMTP_PASS` | 16-character Google App Password (never your normal Gmail login password) |
+| `SMTP_FROM` | Sender header (e.g., `"CreditWise AI <your_email@gmail.com>"`) |
 | `MAX_UPLOAD_MB` | Maximum PDF credit report upload size (`10`) |
 
 ### Frontend (`frontend/.env.example`)
 | Variable | Description |
 | --- | --- |
-| `VITE_API_URL` | Backend API base URL (`http://localhost:5000/api`) — Vite dev server also proxies `/api` to `http://localhost:5000` |
+| `VITE_API_URL` | Backend API base URL (`http://localhost:5000/api`) |
 
 ---
 
-## Robust PDF Parsing
-The PDF analyzer (`backend/services/creditAnalysisService.js`) handles:
-- Standard `₹`, `Rs.`, and `INR` symbols as well as missing-glyph fallback characters (`■`, `□`, and stray `n` prefixes produced by some PDF generators).
-- Indian comma-separated amounts (e.g., `5,00,000`, `2,18,000`) and parenthetical ranges (e.g., `Recent enquiries (6 months) 3`, `Missed payments (last 12 months) 0`).
-- Tabular account row extraction (`Credit card`, `Personal loan`, `Consumer loan`, `Home loan`, `Auto loan`, etc.) with fallback total calculation.
-- Automatic detection of simulated/sample test PDFs so disclaimers mentioning bureau names are never misclassified as real bureau reports.
+## Universal PDF Parser Highlights
+`backend/services/creditAnalysisService.js` (`parseCreditReportText`) reliably handles multiple credit report layouts:
+- Both **label-first** (`Credit Score: 680`, `Credit score shown: 680`) and **value-before-label** (`680 Illustrative credit score`, `680 Credit score band`) scores.
+- **Revolving card utilization separation:** Prioritizes explicit `Credit card limit` & `Credit card outstanding balance` / `Reported card balance` instead of mixing long-term home loans into card utilization.
+- Standard `₹`, `Rs.`, `INR` markers **and** missing-glyph fallback characters (`■`, `□`, `▪`, stray `n` prefixes) with Indian comma formatting (`5,00,000`, `2,18,000`).
+- Parenthetical ranges (`Recent enquiries (6 months) 3`, `Missed payments (last 12 months) 0`) and stated late markers (`Two 30-day late markers`).
+- Two common account-table formats (`AccountType · Lender · Masked · Status · Limit · Outstanding` and `Lender · AccountType · Opened · Limit · Outstanding · Status`).
+- Simulated/sample report detection so test disclaimers mentioning bureau names are never mislabeled as official bureau reports.
 
 ---
 
@@ -147,40 +185,41 @@ The PDF analyzer (`backend/services/creditAnalysisService.js`) handles:
 | **Risk Early Warning** | `POST /api/risk/simulate`, `GET /api/risk/summary` |
 | **Minimum Due Calculator** | `POST /api/repayment/calculate` |
 | **Apply or Wait?** | `POST /api/loan-readiness/evaluate`, `POST /api/loan-readiness/emi-simulation` |
-| **Goal Planner** | `GET /api/goals/templates`, `POST /api/goals`, `GET /api/goals`, `PATCH /api/goals/:id/progress`, `DELETE /api/goals/:id` |
-| **EMI & Reminders** | `POST /api/emi`, `GET /api/emi`, `PATCH /api/emi/:id/status`, `POST /api/emi/:id/send-test-reminder`, `DELETE /api/emi/:id` |
+| **Goal Mode (Dynamic)** | `GET /api/goals/templates`, `POST /api/goals`, `GET /api/goals`, `PATCH /api/goals/:id`, `PATCH /api/goals/:id/progress`, `DELETE /api/goals/:id` |
+| **EMI & Email Alerts** | `POST /api/emi`, `GET /api/emi`, `GET /api/emi/email-status`, `POST /api/emi/send-summary-alert`, `POST /api/emi/run-sweep-now`, `PATCH /api/emi/:id/status`, `POST /api/emi/:id/send-test-reminder`, `DELETE /api/emi/:id` |
 | **AI Financial Coach** | `POST /api/ai/chat`, `GET /api/ai/history`, `DELETE /api/ai/history` |
-| **Improvement Challenge** | `GET /api/challenges`, `PATCH /api/challenges/:id/progress` |
+| **30-60-90 Day Program** | `GET /api/challenges`, `PATCH /api/challenges/:id/progress` |
 
 ---
 
-## Testing
-Run backend calculation and PDF extraction tests:
+## Testing & Verification
 ```bash
-cd backend
-npm test
-```
-Covers credit utilization (including zero-limit safety), standard & zero-interest EMI calculations, minimum-due trap warnings & comparisons, cash-flow stress indicators, loan readiness verdicts, and PDF parsing edge cases (`7 pass, 0 fail`).
+# Backend unit tests (utilization, EMI, zero-interest, minimum-due trap, risk simulation, loan readiness, PDF parser)
+cd backend && npm test       # 8 pass, 0 fail
 
-Verify frontend production build:
-```bash
-cd frontend
-npm run build
+# Frontend production build
+cd frontend && npm run build # Compiles cleanly via Vite
 ```
 
 ---
 
 ## Security & Privacy
-- Passwords hashed with `bcryptjs`; never stored in plain text.
-- Ownership checks (`userId: req.user._id`) protect every user-specific database record.
-- Uploaded credit reports are validated for `.pdf` MIME/extension and `10 MB` max size, and can be securely deleted (removing both the DB record and stored file).
-- Rate limiting on auth endpoints, Helmet headers, and explicit CORS origin allowlist.
+- Passwords hashed with `bcryptjs` (`select: false` on `passwordHash`).
+- Strict `userId: req.user._id` ownership checks isolate every user's financial data.
+- Uploaded PDFs validated for `.pdf` MIME + extension + `10 MB` limit, stored with randomized names, and securely deleted on request (both DB record and file).
+- Rate limiting on auth endpoints (`express-rate-limit`), Helmet security headers, and explicit CORS allowlist.
 - Never requests PAN, Aadhaar, card PINs, CVVs, or banking passwords.
-- Explicit consent is required before report processing, and EMI payments are never auto-marked as paid without user confirmation.
+- Explicit user consent required before report processing; payments are never auto-marked as paid without user confirmation.
+- Secrets (`backend/.env`), `node_modules/`, `dist/`, and `backend/uploads/` are excluded via `.gitignore`.
 
 ---
 
 ## Deployment
-- **Frontend (Vercel):** Set root directory to `frontend`, build command `npm run build`, output directory `dist`, and `VITE_API_URL` to your deployed backend API URL.
-- **Backend (Render):** Set root directory to `backend`, build command `npm install`, start command `npm start`, and configure all environment variables from `backend/.env.example`.
+- **Frontend (Vercel):** Root `frontend`, Build `npm run build`, Output `dist`, Env `VITE_API_URL=https://<your-backend-url>/api`.
+- **Backend (Render):** Root `backend`, Build `npm install`, Start `npm start`, configure all environment variables from `backend/.env.example`.
 - **Database:** MongoDB Atlas cluster URI in `MONGODB_URI`.
+
+---
+
+## Documentation
+- See [doc.md](doc.md) for the complete Senior PM, Fintech Domain, and Full-Stack Architecture specification (personas, formulas, Mongoose schemas, API contracts, security posture, and roadmap).

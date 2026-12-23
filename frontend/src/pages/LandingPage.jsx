@@ -138,24 +138,24 @@ export const LandingPage = () => {
         </header>
 
         {/* Hero Section */}
-        <section id="home" className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-28 lg:pt-14 lg:pb-36">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
+        <section id="home" className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-24 lg:pt-12 lg:pb-32">
+          <div className="grid lg:grid-cols-12 gap-10 xl:gap-12 items-center">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
-              className="lg:col-span-6"
+              className="lg:col-span-5"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/10 text-[#72f5f7] text-xs font-semibold tracking-wide mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/10 text-[#72f5f7] text-xs font-semibold tracking-wide mb-5">
                 <Sparkles className="w-3.5 h-3.5" />
                 AI-Powered Credit Assistant
               </div>
 
-              <h1 className="text-4xl sm:text-5xl xl:text-[56px] font-extrabold leading-[1.1] tracking-tight text-white">
-                Understand, Improve &amp; <br />
-                Manage Your{' '}
-                <span className="text-[#19e8e8] relative inline-block">
+              <h1 className="text-3xl sm:text-[42px] xl:text-[48px] font-extrabold leading-[1.12] tracking-tight text-white">
+                <span className="whitespace-nowrap">Understand, Improve &amp;</span> <br />
+                Manage Your <br />
+                <span className="text-[#19e8e8] relative inline-block mt-0.5">
                   Credit Score.
                   <svg
                     viewBox="0 0 280 16"
@@ -173,21 +173,21 @@ export const LandingPage = () => {
                 </span>
               </h1>
 
-              <p className="mt-7 text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-xl">
+              <p className="mt-7 text-sm sm:text-[16px] text-slate-300/90 leading-relaxed max-w-lg">
                 A smart, AI-driven platform to analyze your credit health, avoid costly mistakes, and build a stronger
                 financial future.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/register"
-                  className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#19e8e8] to-[#00cfd9] hover:brightness-110 text-[#031227] font-bold text-sm sm:text-base flex items-center gap-2 shadow-[0_10px_30px_rgba(19,232,232,0.38)] transition"
+                  className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#19e8e8] to-[#00cfd9] hover:brightness-110 text-[#031227] font-bold text-sm sm:text-[15px] flex items-center gap-2 shadow-[0_10px_30px_rgba(19,232,232,0.38)] transition"
                 >
                   Get Started Free <ArrowRight className="w-4 h-4" />
                 </Link>
                 <button
                   onClick={() => setDemoModalOpen(true)}
-                  className="px-6 py-3.5 rounded-full border border-white/30 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm sm:text-base flex items-center gap-2.5 transition"
+                  className="px-6 py-3.5 rounded-full border border-white/30 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm sm:text-[15px] flex items-center gap-2.5 transition"
                 >
                   <span className="w-6 h-6 rounded-full border border-white/70 flex items-center justify-center">
                     <Play className="w-3 h-3 fill-white ml-0.5" />
@@ -196,193 +196,194 @@ export const LandingPage = () => {
                 </button>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-slate-300/85">
-                <span className="inline-flex items-center gap-2">
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] text-slate-300/90">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <ShieldCheck className="w-4 h-4 text-[#19e8e8]" /> Secure &amp; Private
                 </span>
-                <span className="text-white/20">|</span>
-                <span className="inline-flex items-center gap-2">
+                <span className="text-white/20">•</span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Zap className="w-4 h-4 text-[#19e8e8]" /> AI-Powered Insights
                 </span>
-                <span className="text-white/20">|</span>
-                <span className="inline-flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#19e8e8]" /> For Students &amp; Professionals
+                <span className="text-white/20">•</span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <Users className="w-4 h-4 text-[#19e8e8]" /> For Students &amp; Pros
                 </span>
               </div>
             </motion.div>
 
-            {/* Right Laptop + Mobile Mockup with floating glass metric cards */}
+            {/* Right Visual Stage — Zero-Overlap Balanced Layout */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              className="lg:col-span-6 relative flex items-center justify-center pt-6 pb-4"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-7 relative flex flex-col items-center gap-4"
             >
-              {/* Glowing halo */}
-              <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-cyan-400/20 blur-3xl" />
+              {/* Soft glowing halo behind devices */}
+              <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-[440px] sm:h-[320px] rounded-full bg-cyan-400/20 blur-3xl" />
 
-              {/* Floating Top-Left: Credit Utilization */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="hidden sm:block glass-hero-card rounded-2xl px-4 py-3 absolute -top-3 left-2 z-20 w-48"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-cyan-500/20 text-[#22e6ea] flex items-center justify-center">
-                    <CreditCard className="w-4 h-4" />
+              {/* Top Floating Metric Chips (aligned cleanly above devices) */}
+              <div className="relative z-20 w-full flex flex-wrap items-stretch justify-center lg:justify-between gap-3 px-1">
+                <div className="glass-hero-card rounded-2xl px-4 py-2.5 flex-1 min-w-[155px] max-w-[205px]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-8 h-8 rounded-lg bg-cyan-500/20 text-[#22e6ea] flex items-center justify-center shrink-0">
+                      <CreditCard className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <p className="text-[10.5px] text-slate-300 leading-tight">Credit Utilization</p>
+                      <p className="text-lg font-extrabold text-white leading-tight">60%</p>
+                    </div>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-[#19e8e8] to-sky-400" />
+                  </div>
+                </div>
+
+                <div className="glass-hero-card rounded-2xl px-4 py-2.5 flex-1 min-w-[155px] max-w-[205px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <TrendingUp className="w-4 h-4 text-[#19e8e8]" />
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                      ↑ +18 pts
+                    </span>
+                  </div>
+                  <p className="text-[10.5px] text-slate-300 mt-1">
+                    Credit Score <span className="opacity-65">(Demo)</span>
+                  </p>
+                  <p className="text-xl font-extrabold text-white leading-none mt-0.5">720</p>
+                </div>
+
+                <div className="glass-hero-card rounded-2xl px-4 py-2.5 flex items-center gap-2.5 flex-1 min-w-[150px] max-w-[195px]">
+                  <span className="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
                   </span>
                   <div>
-                    <p className="text-[11px] text-slate-300">Credit Utilization</p>
-                    <p className="text-xl font-extrabold text-white leading-tight">60%</p>
+                    <p className="text-[10.5px] text-slate-300 leading-tight">Financial Health</p>
+                    <p className="text-base font-extrabold text-emerald-400 leading-tight mt-0.5">Good</p>
                   </div>
                 </div>
-                <div className="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-[#19e8e8] to-sky-400" />
-                </div>
-              </motion.div>
+              </div>
 
-              {/* Floating Top-Right: Credit Score */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="hidden sm:block glass-hero-card rounded-2xl px-4 py-3 absolute -top-6 right-0 z-20 w-44"
-              >
-                <div className="flex items-start justify-between">
-                  <TrendingUp className="w-5 h-5 text-[#19e8e8]" />
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                    ↑ +18 pts
+              {/* Center Devices Row: Laptop + Mobile cleanly side-by-side */}
+              <div className="relative z-10 w-full flex flex-col md:flex-row items-center md:items-end justify-center gap-4">
+                {/* Laptop Mockup */}
+                <div className="w-full md:flex-1 max-w-[490px]">
+                  <div className="rounded-t-2xl p-2 bg-gradient-to-b from-slate-600/80 to-slate-800/90 border border-white/25 shadow-2xl">
+                    <div className="rounded-xl bg-[#07142b] overflow-hidden border border-cyan-500/20 grid grid-cols-12 min-h-[258px]">
+                      {/* Mini sidebar — 100% readable */}
+                      <div className="col-span-4 bg-[#061026] p-3 border-r border-white/10 space-y-1.5">
+                        <div className="text-[11px] font-bold text-white flex items-center gap-1.5 mb-2">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#19e8e8] shrink-0" />
+                          <span className="truncate">CreditWise AI</span>
+                        </div>
+                        {['Dashboard', 'Credit Analyzer', 'Simulator', 'Apply or Wait?', 'Goal Mode', 'EMI Reminders'].map(
+                          (lbl, i) => (
+                            <div
+                              key={lbl}
+                              className={`text-[9.5px] px-2 py-1.5 rounded-md font-medium truncate ${
+                                i === 0
+                                  ? 'bg-gradient-to-r from-[#14e6e6] to-[#0891b2] text-[#031227] font-bold'
+                                  : 'text-slate-300/80'
+                              }`}
+                            >
+                              {lbl}
+                            </div>
+                          )
+                        )}
+                      </div>
+                      {/* Mini main dashboard */}
+                      <div className="col-span-8 p-3.5 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-[11px] font-bold text-white">Welcome back 👋</p>
+                            <p className="text-[8.5px] text-slate-400">Your credit health overview</p>
+                          </div>
+                          <span className="w-5 h-5 rounded-full bg-cyan-500/30 border border-cyan-400/50" />
+                        </div>
+                        <div className="grid grid-cols-2 gap-2.5 items-center">
+                          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2 text-center">
+                            <svg viewBox="0 0 120 72" className="w-full h-14 mx-auto">
+                              <defs>
+                                <linearGradient id="miniArc" x1="0" y1="1" x2="1" y2="0">
+                                  <stop offset="0%" stopColor="#eab308" />
+                                  <stop offset="100%" stopColor="#22c55e" />
+                                </linearGradient>
+                              </defs>
+                              <path
+                                d="M14 60 A 46 46 0 0 1 106 60"
+                                fill="none"
+                                stroke="rgba(255,255,255,0.1)"
+                                strokeWidth="10"
+                                strokeLinecap="round"
+                              />
+                              <path
+                                d="M14 60 A 46 46 0 0 1 92 26"
+                                fill="none"
+                                stroke="url(#miniArc)"
+                                strokeWidth="10"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                            <div className="-mt-7 text-xl font-extrabold text-white">720</div>
+                            <span className="inline-block mt-0.5 text-[8px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                              Good
+                            </span>
+                          </div>
+                          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2.5">
+                            <p className="text-[9px] text-slate-300">Credit Utilization</p>
+                            <p className="text-lg font-extrabold text-white">60%</p>
+                            <div className="mt-1.5 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                              <div className="h-full w-3/5 rounded-full bg-[#19e8e8]" />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="rounded-lg bg-cyan-500/10 border border-cyan-400/25 px-3 py-2 flex items-center justify-between">
+                          <div>
+                            <p className="text-[9px] font-bold text-white">Next Action</p>
+                            <p className="text-[8px] text-cyan-100/80">Reduce card utilization below 30%</p>
+                          </div>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#19e8e8] shrink-0" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Laptop base */}
+                  <div className="h-3 mx-auto w-[104%] -ml-[2%] rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-500 shadow-lg" />
+                </div>
+
+                {/* Mobile Mockup — 100% readable, zero occlusion */}
+                <div className="hidden md:block w-[158px] shrink-0 rounded-[24px] p-1.5 bg-gradient-to-b from-slate-500 to-slate-800 border border-white/30 shadow-2xl">
+                  <div className="rounded-[19px] bg-[#061229] p-3 space-y-2 text-white">
+                    <div className="w-10 h-1 rounded-full bg-white/20 mx-auto mb-1" />
+                    <div className="text-center text-[11px] font-extrabold">
+                      CreditWise <span className="text-[#19e8e8]">AI</span>
+                    </div>
+                    {['AI Financial Coach', 'Minimum Due Calc', 'Apply or Wait?', 'Goal Mode'].map((item) => (
+                      <div
+                        key={item}
+                        className="rounded-lg bg-white/[0.06] border border-cyan-400/20 px-2.5 py-2 text-[9px] font-medium flex items-center justify-between gap-1"
+                      >
+                        <span className="truncate">{item}</span>
+                        <span className="text-cyan-300 shrink-0">›</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Bottom Metric Pill (no overlap with laptop sidebar) */}
+              <div className="relative z-20 w-full flex justify-center md:justify-start pl-1">
+                <div className="glass-hero-card rounded-2xl px-4 py-2.5 inline-flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-lg bg-cyan-500/20 text-[#22e6ea] flex items-center justify-center shrink-0">
+                    <CalendarClock className="w-4 h-4" />
                   </span>
-                </div>
-                <p className="text-[11px] text-slate-300 mt-1">Credit Score <span className="opacity-60">(Demo)</span></p>
-                <p className="text-2xl font-extrabold text-white leading-none mt-0.5">720</p>
-              </motion.div>
-
-              {/* Floating Mid-Left: Monthly EMI */}
-              <motion.div
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                className="hidden sm:flex glass-hero-card rounded-2xl px-4 py-3 absolute bottom-10 -left-2 z-20 items-center gap-3"
-              >
-                <span className="w-9 h-9 rounded-lg bg-cyan-500/20 text-[#22e6ea] flex items-center justify-center">
-                  <CalendarClock className="w-4 h-4" />
-                </span>
-                <div>
-                  <p className="text-[11px] text-slate-300">Monthly EMI</p>
-                  <p className="text-lg font-extrabold text-white leading-tight">₹8,000</p>
-                </div>
-              </motion.div>
-
-              {/* Laptop Frame */}
-              <div className="relative z-10 w-full max-w-[460px]">
-                <div className="rounded-t-2xl p-2 bg-gradient-to-b from-slate-600/80 to-slate-800/90 border border-white/25 shadow-2xl">
-                  <div className="rounded-xl bg-[#07142b] overflow-hidden border border-cyan-500/20 grid grid-cols-12 min-h-[250px]">
-                    {/* Mini sidebar */}
-                    <div className="col-span-4 bg-[#061026] p-3 border-r border-white/10 space-y-2">
-                      <div className="text-[11px] font-bold text-white flex items-center gap-1.5 mb-2">
-                        <span className="w-2.5 h-2.5 rounded-sm bg-[#19e8e8]" /> CreditWise AI
-                      </div>
-                      {['Dashboard', 'Credit Analyzer', 'Simulator', 'Apply or Wait?', 'Goal Mode', 'EMI Reminders'].map(
-                        (lbl, i) => (
-                          <div
-                            key={lbl}
-                            className={`text-[9.5px] px-2 py-1.5 rounded-md font-medium ${
-                              i === 0 ? 'bg-gradient-to-r from-[#14e6e6] to-[#0891b2] text-[#031227]' : 'text-slate-400'
-                            }`}
-                          >
-                            {lbl}
-                          </div>
-                        )
-                      )}
-                    </div>
-                    {/* Mini main dashboard */}
-                    <div className="col-span-8 p-3.5 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-[11px] font-bold text-white">Welcome back 👋</p>
-                          <p className="text-[8.5px] text-slate-400">Your credit health overview</p>
-                        </div>
-                        <span className="w-5 h-5 rounded-full bg-cyan-500/30 border border-cyan-400/50" />
-                      </div>
-                      <div className="grid grid-cols-2 gap-2.5 items-center">
-                        <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2 text-center">
-                          <svg viewBox="0 0 120 72" className="w-full h-14 mx-auto">
-                            <defs>
-                              <linearGradient id="miniArc" x1="0" y1="1" x2="1" y2="0">
-                                <stop offset="0%" stopColor="#eab308" />
-                                <stop offset="100%" stopColor="#22c55e" />
-                              </linearGradient>
-                            </defs>
-                            <path
-                              d="M14 60 A 46 46 0 0 1 106 60"
-                              fill="none"
-                              stroke="rgba(255,255,255,0.1)"
-                              strokeWidth="10"
-                              strokeLinecap="round"
-                            />
-                            <path
-                              d="M14 60 A 46 46 0 0 1 92 26"
-                              fill="none"
-                              stroke="url(#miniArc)"
-                              strokeWidth="10"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                          <div className="-mt-7 text-xl font-extrabold text-white">720</div>
-                          <span className="inline-block mt-0.5 text-[8px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
-                            Good
-                          </span>
-                        </div>
-                        <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2.5">
-                          <p className="text-[9px] text-slate-300">Credit Utilization</p>
-                          <p className="text-lg font-extrabold text-white">60%</p>
-                          <div className="mt-1.5 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                            <div className="h-full w-3/5 rounded-full bg-[#19e8e8]" />
-                          </div>
-                        </div>
-                      </div>
-                      <div className="rounded-lg bg-cyan-500/10 border border-cyan-400/25 px-3 py-2 flex items-center justify-between">
-                        <div>
-                          <p className="text-[9px] font-bold text-white">Next Action</p>
-                          <p className="text-[8px] text-cyan-100/80">Reduce card utilization below 30%</p>
-                        </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#19e8e8]" />
-                      </div>
-                    </div>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-[11px] text-slate-300 font-medium">Monthly EMI</span>
+                    <span className="text-base font-extrabold text-white">₹8,000</span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-[#72f5f7] border border-cyan-400/25">
+                      On Time
+                    </span>
                   </div>
                 </div>
-                {/* Laptop base */}
-                <div className="h-3 mx-auto w-[108%] -ml-[4%] rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-500 shadow-lg" />
               </div>
-
-              {/* Mobile Mockup overlapping right */}
-              <div className="hidden md:block absolute -right-2 bottom-2 z-20 w-[134px] rounded-[22px] p-1.5 bg-gradient-to-b from-slate-500 to-slate-800 border border-white/30 shadow-2xl">
-                <div className="rounded-[17px] bg-[#061229] p-2.5 space-y-2 text-white">
-                  <div className="w-10 h-1 rounded-full bg-white/20 mx-auto mb-1" />
-                  <div className="text-center text-[10px] font-extrabold">
-                    CreditWise <span className="text-[#19e8e8]">AI</span>
-                  </div>
-                  {['AI Financial Coach', 'Minimum Due Calc', 'Apply or Wait?', 'Goal Mode'].map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-lg bg-white/[0.06] border border-cyan-400/20 px-2 py-1.5 text-[8.5px] font-medium flex items-center justify-between"
-                    >
-                      <span className="truncate">{item}</span>
-                      <span className="text-cyan-300">›</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Floating Right-Edge: Financial Health */}
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
-                className="hidden xl:block glass-hero-card rounded-2xl px-4 py-3 absolute -right-16 top-28 z-20"
-              >
-                <ShieldCheck className="w-5 h-5 text-[#19e8e8] mb-1" />
-                <p className="text-[10.5px] text-slate-300">Financial Health</p>
-                <p className="text-base font-extrabold text-emerald-400">Good</p>
-              </motion.div>
             </motion.div>
           </div>
         </section>

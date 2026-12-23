@@ -2,6 +2,7 @@ const express = require('express');
 const FinancialGoal = require('../models/FinancialGoal');
 const { protect } = require('../middleware/authMiddleware');
 const { buildGoalFromTemplate, GOAL_TEMPLATES } = require('../services/goalPlannerService');
+const { loadUserProgressContext, enrichGoalWithDynamicProgress } = require('../services/goalProgressEngine');
 
 const router = express.Router();
 
@@ -24,17 +25,35 @@ router.post('/', protect, async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Please select a valid goal type.' });
     }
     const goalData = buildGoalFromTemplate(goalType, targetDate, title, targetAmount);
-    const goal = await FinancialGoal.create({ userId: req.user._id, ...goalData });
+    const created = await FinancialGoal.create({ userId: req.user._id, ...goalData });
+    const ctx = await loadUserProgressContext(req.user._id);
+    const goal = enrichGoalWithDynamicProgress(created, ctx);
+    await FinancialGoal.updateOne({ _id: created._id }, { $set: { progress: goal.progress, status: goal.status } });
     return res.status(201).json({ success: true, goal });
   } catch (error) {
     return next(error);
   }
 });
 
-// GET /api/goals
+// GET /api/goals (computes dynamic real-data progress automatically)
 router.get('/', protect, async (req, res, next) => {
   try {
-    const goals = await FinancialGoal.find({ userId: req.user._id }).sort({ createdAt: -1 });
+    const [rawGoals, ctx] = await Promise.all([
+      FinancialGoal.find({ userId: req.user._id }).sort({ createdAt: -1 }),
+      loadUserProgressContext(req.user._id),
+    ]);
+    const goals = rawGoals.map((g) => enrichGoalWithDynamicProgress(g, ctx));
+
+    // Sync cached progress values back cleanly in the background
+    await Promise.all(
+      goals.map((g) =>
+        FinancialGoal.updateOne(
+          { _id: g._id },
+          { $set: { progress: g.progress, status: g.status } }
+        )
+      )
+    );
+
     return res.json({ success: true, goals });
   } catch (error) {
     return next(error);
@@ -80,6 +99,34 @@ router.patch('/:id/progress', protect, async (req, res, next) => {
     await goal.save();
 
     return res.json({ success: true, goal });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+// PATCH /api/goals/:id (update title, targetDate, or targetAmount)
+router.patch('/:id', protect, async (req, res, next) => {
+  try {
+    const goal = await FinancialGoal.findOne({ _id: req.params.id, userId: req.user._id });
+    if (!goal) return res.status(404).json({ success: false, message: 'Goal not found.' });
+    if (typeof req.body.title === 'string' && req.body.title.trim()) {
+      goal.title = req.body.title.trim().slice(0, 120);
+    }
+    if (req.body.targetDate) {
+      const parsed = new Date(req.body.targetDate);
+      if (!Number.isNaN(parsed.getTime())) goal.targetDate = parsed;
+    }
+    if (req.body.targetAmount !== undefined) {
+      goal.targetAmount = Math.max(0, Number(req.body.targetAmount) || 0);
+    }
+    await goal.save();
+    const ctx = await loadUserProgressContext(req.user._id);
+    const enriched = enrichGoalWithDynamicProgress(goal, ctx);
+    await FinancialGoal.updateOne(
+      { _id: goal._id },
+      { $set: { progress: enriched.progress, status: enriched.status } }
+    );
+    return res.json({ success: true, goal: enriched });
   } catch (error) {
     return next(error);
   }

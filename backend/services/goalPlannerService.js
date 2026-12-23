@@ -1,4 +1,88 @@
 const GOAL_TEMPLATES = {
+  personal_loan: {
+    title: 'Prepare for a Personal Loan',
+    description: 'Lower existing card balances, pause new enquiries, and verify EMI comfort before applying.',
+    defaultMonths: 4,
+    milestones: [
+      {
+        id: 'm1',
+        monthLabel: 'Month 1',
+        phase: 'Plan',
+        title: 'Audit Cash Flow & Debt',
+        tasks: [
+          'Review credit report for accuracy and overdue flags',
+          'Calculate realistic loan amount and affordable EMI',
+        ],
+      },
+      {
+        id: 'm2',
+        monthLabel: 'Month 2',
+        phase: 'Improve',
+        title: 'Lower Credit Utilization',
+        tasks: [
+          'Pay down high-interest card balances below 30%',
+          'Set up reminders for every monthly due date',
+        ],
+      },
+      {
+        id: 'm3',
+        monthLabel: 'Month 3',
+        phase: 'Stabilize',
+        title: 'Pause New Applications',
+        tasks: [
+          'Avoid multiple loan enquiries simultaneously',
+          'Keep 100% on-time repayment streak',
+        ],
+      },
+      {
+        id: 'm4',
+        monthLabel: 'Month 4',
+        phase: 'Apply',
+        title: 'Check Readiness & Compare Rates',
+        tasks: [
+          'Run Apply or Wait? checker before submitting',
+          'Compare lender APR, fees, and prepayment clauses',
+        ],
+      },
+    ],
+  },
+  credit_card_upgrade: {
+    title: 'Prepare for a Credit Card Upgrade',
+    description: 'Strengthen repayment consistency and lower utilization to qualify for better card terms.',
+    defaultMonths: 3,
+    milestones: [
+      {
+        id: 'm1',
+        monthLabel: 'Month 1',
+        phase: 'Plan',
+        title: 'Review Current Card Usage',
+        tasks: [
+          'Check current card limit, statement date, and utilization',
+          'Ensure zero overdue or late fees',
+        ],
+      },
+      {
+        id: 'm2',
+        monthLabel: 'Month 2',
+        phase: 'Improve',
+        title: 'Maintain Low Utilization',
+        tasks: [
+          'Keep statement utilization below 30%',
+          'Pay full statement balance rather than minimum due',
+        ],
+      },
+      {
+        id: 'm3',
+        monthLabel: 'Month 3',
+        phase: 'Apply',
+        title: 'Compare Options Selectively',
+        tasks: [
+          'Check annual fees vs actual spending benefits',
+          'Avoid applying for multiple cards at once',
+        ],
+      },
+    ],
+  },
   home_loan: {
     title: 'Get ready for a Home Loan',
     description: 'Build strong repayment discipline, reduce credit utilization, and plan comfortable EMI affordability.',

@@ -35,31 +35,46 @@ const parseCreditReportText = (rawText) => {
   // Matches optional currency marker (₹, Rs, INR, or fallback missing-glyph letter 'n' right before digits)
   const CUR = '(?:[:\\s-]*(?:₹|Rs\\.?|INR|n(?=[\\d])))?[:\\s-]*';
 
+  // Credit Score: supports label-first ("Credit Score: 680", "Credit score shown: 680")
+  // AND value-before-label ("680 Illustrative credit score", "680 Credit score band")
   const creditScore = matchNumber([
-    /(?:credit|cibil|experian|equifax|crif)\s*score(?:\s*\([^)]*\))?[:\s-]*([3-8]\d{2}|900)\b/i,
-    /credit\s*score\s*summary[:\s-]*([3-8]\d{2}|900)\b/i,
+    /(?:credit|cibil|experian|equifax|crif)\s*score(?:\s*(?:shown|summary))?(?:\s*\([^)]*\))?[:\s-]*([3-8]\d{2}|900)\b/i,
+    /sample\s*score(?:\s*of)?[:\s-]*([3-8]\d{2}|900)\b/i,
+    /\b([3-8]\d{2}|900)\b\s*(?:illustrative\s*credit\s*score|credit\s*score\s*band|fair\s*illustrative)/i,
     /\bscore[:\s-]*([3-8]\d{2}|900)\b/i,
   ]);
 
-  const creditLimit = matchNumber([
+  // Prefer revolving credit-card limit & balance when explicitly provided (fintech best practice)
+  const cardLimit = matchNumber([
+    new RegExp(`credit\\s*card\\s*limit${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
+  ]);
+  const cardBalance = matchNumber([
+    new RegExp(`credit\\s*card\\s*outstanding(?:\\s*balance)?${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
+    new RegExp(`reported\\s*(?:card|outstanding)\\s*balance${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
+  ]);
+
+  // Fallback to total sanctioned / credit limit & total outstanding
+  const totalLimit = matchNumber([
     new RegExp(`total\\s*credit\\s*limit${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
+    new RegExp(`total\\s*sanctioned[^\\d₹n]{0,30}${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
     new RegExp(`credit\\s*limit${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
     new RegExp(`(?:sanctioned|high\\s*credit)\\s*amount${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
   ]);
 
-  const outstandingBalance = matchNumber([
-    new RegExp(`total\\s*outstanding(?:\\s*balance)?${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
+  const totalOutstanding = matchNumber([
+    new RegExp(`total\\s*(?:current\\s*)?outstanding(?:\\s*balance)?(?:\\s*\\([^)]*\\))?${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
     new RegExp(`outstanding\\s*balance${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
     new RegExp(`current\\s*balance${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
     new RegExp(`amount\\s*outstanding${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
   ]);
 
   const reportedUtilization = matchNumber([
-    /credit\s*utilization(?:\s*\([^)]*\))?[:\s-]*(\d{1,3}(?:\.\d{1,2})?)\s*%/i,
+    /credit\s*(?:card\s*)?utilization(?:\s*is)?(?:\s*\([^)]*\))?[:\s-]*(\d{1,3}(?:\.\d{1,2})?)\s*%/i,
+    /utilization\s*ratio[:\s-]*(\d{1,3}(?:\.\d{1,2})?)\s*%/i,
   ]);
 
   const totalAccounts = matchNumber([
-    /total\s*(?:accounts?|loans?)(?:\s*\([^)]*\))?[:\s-]*(\d{1,3})/i,
+    /total\s*(?:credit\s*)?(?:accounts?|loans?)(?:\s*\([^)]*\))?[:\s-]*(\d{1,3})/i,
   ]);
 
   const activeLoans = matchNumber([
@@ -67,48 +82,86 @@ const parseCreditReportText = (rawText) => {
   ]);
 
   const recentEnquiries = matchNumber([
-    /(?:recent\s*)?(?:credit\s*)?(?:enquir|inquir)(?:y|ies)(?:\s*\([^)]*\))?[:\s-]*(\d{1,2})/i,
+    /(?:recent\s*)?(?:credit\s*)?(?:enquir|inquir)(?:y|ies)(?:\s*(?:in|during|for)?\s*(?:the\s*)?(?:last\s*)?\d+\s*months?)?(?:\s*\([^)]*\))?[:\s-]*(\d{1,2})/i,
   ]);
 
-  const missedPayments = matchNumber([
+  let missedPayments = matchNumber([
     /(?:missed|late)\s*payments?(?:\s*\([^)]*\))?[:\s-]*(\d{1,2})/i,
   ]);
+  // Count explicit 30/60/90-day late markers (pick highest stated count, e.g., "Two 30-day late markers")
+  if (missedPayments === null) {
+    const wordToNum = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+    const phraseMatches = Array.from(
+      normalized.matchAll(/\b(one|two|three|four|five|\d{1,2})\s*(?:30|60|90)[-\s]*day\s*late\s*markers?\b/gi)
+    );
+    if (phraseMatches.length > 0) {
+      missedPayments = Math.max(
+        ...phraseMatches.map((m) => wordToNum[m[1].toLowerCase()] ?? Number(m[1]) ?? 0)
+      );
+    } else {
+      missedPayments = 0;
+    }
+  }
 
   const overdueAmount = matchNumber([
     new RegExp(`overdue\\s*amount${CUR}([\\d,]+(?:\\.\\d{1,2})?)`, 'i'),
   ]);
 
-  // Extract simple tabular account rows (e.g., "Credit card Sample Bank A XXXX-6712 Active n2,00,000 n82,000")
+  // Extract tabular account rows across two common formats:
+  // A) "AccountType Lender MaskedAccount Status Limit Outstanding"
+  // B) "Lender AccountType OpenedDate Limit Outstanding Status"
   const accounts = [];
-  const rowRegex =
-    /(Credit card|Personal loan|Consumer loan|Home loan|Auto loan|Car loan|Education loan|Consumer durable loan)\s*([A-Za-z0-9 &.-]+?)\s*(X{2,}[\d-]+)\s*(Active|Closed|Overdue)\s*(?:₹|Rs\.?|INR|n)?\s*([\d,]+)\s*(?:₹|Rs\.?|INR|n)?\s*([\d,]+)/gi;
-  let rowMatch = rowRegex.exec(normalized);
-  while (rowMatch !== null) {
+  const rowRegexA =
+    /(Credit card|Personal loan|Consumer loan|Home loan|Auto loan|Vehicle loan|Car loan|Education loan|Consumer durable(?: loan)?)\s*([A-Za-z0-9 &.-]+?)\s*(X{2,}[\d-]+)\s*(Active|Open|Closed|Overdue)\s*(?:₹|Rs\.?|INR|n)?\s*([\d,]+)\s*(?:₹|Rs\.?|INR|n)?\s*([\d,]+)/gi;
+  let mA = rowRegexA.exec(normalized);
+  while (mA !== null) {
     accounts.push({
-      accountType: rowMatch[1].trim(),
-      lender: rowMatch[2].trim(),
-      status: rowMatch[4].toLowerCase(),
-      creditLimit: Number(rowMatch[5].replace(/,/g, '')) || 0,
-      outstandingBalance: Number(rowMatch[6].replace(/,/g, '')) || 0,
+      accountType: mA[1].trim(),
+      lender: mA[2].trim(),
+      status: mA[4].toLowerCase() === 'open' ? 'active' : mA[4].toLowerCase(),
+      creditLimit: Number(mA[5].replace(/,/g, '')) || 0,
+      outstandingBalance: Number(mA[6].replace(/,/g, '')) || 0,
       monthlyEMI: 0,
       missedPayments: 0,
     });
-    rowMatch = rowRegex.exec(normalized);
+    mA = rowRegexA.exec(normalized);
   }
 
-  // Fallback: compute totals from parsed account rows if summary lines weren't caught
-  const resolvedLimit =
-    creditLimit !== null && creditLimit > 0
-      ? creditLimit
+  if (accounts.length === 0) {
+    const rowRegexB =
+      /([A-Za-z][A-Za-z0-9 &.-]{2,30}?)\s*(Credit card|Personal loan|Consumer loan|Home loan|Auto loan|Vehicle loan|Car loan|Education loan|Consumer durable(?: loan)?)\s*([A-Za-z]{3}\s*\d{4})\s*(?:₹|Rs\.?|INR|n)?\s*([\d,]+)\s*(?:₹|Rs\.?|INR|n)?\s*([\d,]+)\s*(Active|Open|Closed|Overdue)/gi;
+    let mB = rowRegexB.exec(normalized);
+    while (mB !== null) {
+      accounts.push({
+        accountType: mB[2].trim(),
+        lender: mB[1].trim(),
+        openedDate: mB[3].trim(),
+        status: mB[6].toLowerCase() === 'open' ? 'active' : mB[6].toLowerCase(),
+        creditLimit: Number(mB[4].replace(/,/g, '')) || 0,
+        outstandingBalance: Number(mB[5].replace(/,/g, '')) || 0,
+        monthlyEMI: 0,
+        missedPayments: 0,
+      });
+      mB = rowRegexB.exec(normalized);
+    }
+  }
+
+  // Choose revolving card figures when explicitly separated, otherwise total limit/outstanding or account sums
+  const hasCardPair = cardLimit !== null && cardLimit > 0 && cardBalance !== null;
+  const resolvedLimit = hasCardPair
+    ? cardLimit
+    : totalLimit !== null && totalLimit > 0
+      ? totalLimit
       : accounts.reduce((s, a) => s + a.creditLimit, 0);
-  const resolvedBalance =
-    outstandingBalance !== null && outstandingBalance > 0
-      ? outstandingBalance
+  const resolvedBalance = hasCardPair
+    ? cardBalance
+    : totalOutstanding !== null && totalOutstanding > 0
+      ? totalOutstanding
       : accounts.reduce((s, a) => s + a.outstandingBalance, 0);
 
   // Detect simulated sample BEFORE checking bureau names mentioned in disclaimers
   const isSimulatedSample =
-    /simulated\s*sample|demo\s*data|not\s*an\s*official\s*credit\s*bureau\s*report|not\s*issued\s*by\s*cibil|for\s*software\s*testing\s*only/i.test(
+    /simulated\s*sample|demo\s*data|not\s*a\s*real\s*credit\s*report|not\s*an\s*official|not\s*issued\s*(?:,\s*verified)?\s*(?:or\s*endorsed\s*)?by\s*(?:cibil|equifax|experian)|for\s*software\s*(?:prototype\s*)?testing/i.test(
       normalized
     );
 
@@ -124,10 +177,13 @@ const parseCreditReportText = (rawText) => {
             ? 'CRIF (User Uploaded PDF)'
             : 'Uploaded Credit Report PDF';
 
-  const resolvedUtilization =
-    resolvedLimit > 0
-      ? calculateUtilization(resolvedBalance, resolvedLimit)
-      : reportedUtilization ?? 0;
+  const resolvedUtilization = hasCardPair
+    ? calculateUtilization(cardBalance, cardLimit)
+    : reportedUtilization !== null
+      ? reportedUtilization
+      : resolvedLimit > 0
+        ? calculateUtilization(resolvedBalance, resolvedLimit)
+        : 0;
 
   return {
     bureau: detectedBureau,

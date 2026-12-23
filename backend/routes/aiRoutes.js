@@ -17,7 +17,10 @@ router.post('/chat', protect, async (req, res, next) => {
     }
     const cleanQuestion = message.trim().slice(0, 1200);
 
-    let userContext = { journeyType: req.user.journeyType, hasReport: false };
+    let userContext = {
+      contextShared: false,
+      note: 'User chose not to share their personal profile figures for this message. Do NOT say they have no credit history; invite them to enable the "Profile context" checkbox if they want personalized numbers.',
+    };
     if (shareFinancialContext) {
       const [report, assessment, emis] = await Promise.all([
         CreditReport.findOne({ userId: req.user._id }).sort({ createdAt: -1 }).lean(),
@@ -27,8 +30,10 @@ router.post('/chat', protect, async (req, res, next) => {
       const trackedEMI = emis.reduce((s, e) => s + (e.amount || 0), 0);
 
       userContext = {
+        contextShared: true,
         journeyType: req.user.journeyType,
         hasReport: Boolean(report),
+        bureau: report?.bureau ?? null,
         reportType: report?.reportType ?? null,
         creditScore: report?.creditScore ?? null,
         creditLimit: report?.creditLimit ?? assessment?.creditLimit ?? 0,
@@ -36,6 +41,7 @@ router.post('/chat', protect, async (req, res, next) => {
         creditUtilization: report?.creditUtilization ?? null,
         activeLoans: report?.activeLoans ?? 0,
         missedPayments: report?.missedPayments ?? assessment?.selfReportedMissedPayments ?? 0,
+        overdueAccounts: report?.overdueAccounts ?? 0,
         recentEnquiries: report?.recentEnquiries ?? 0,
         monthlyIncome: assessment?.monthlyIncome ?? null,
         monthlyEMI: trackedEMI || assessment?.existingEMI || 0,

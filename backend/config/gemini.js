@@ -13,6 +13,6 @@ const getGeminiClient = () => {
   return client;
 };
 
-const getGeminiModelName = () => process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const getGeminiModelName = () => process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 module.exports = { getGeminiClient, getGeminiModelName };

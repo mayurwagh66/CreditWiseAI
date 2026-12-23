@@ -1,7 +1,12 @@
 const express = require('express');
 const EMI = require('../models/EMI');
 const { protect } = require('../middleware/authMiddleware');
-const { sendReminderEmail } = require('../services/reminderService');
+const {
+  getEmailStatus,
+  sendReminderEmail,
+  sendSummaryDigestEmail,
+  runReminderSweep,
+} = require('../services/reminderService');
 const { validatePositive, validateDateString } = require('../utils/validators');
 
 const router = express.Router();
@@ -109,6 +114,58 @@ router.patch('/:id/status', protect, async (req, res, next) => {
   }
 });
 
+// GET /api/emi/email-status
+router.get('/email-status', protect, (req, res) => {
+  res.json({
+    success: true,
+    emailStatus: getEmailStatus(),
+    preferences: {
+      emailRemindersEnabled: req.user.emailRemindersEnabled,
+      monthlyReminderDaysBefore: req.user.monthlyReminderDaysBefore,
+      email: req.user.email,
+    },
+  });
+});
+
+// POST /api/emi/send-summary-alert
+router.post('/send-summary-alert', protect, async (req, res, next) => {
+  try {
+    const emis = await EMI.find({ userId: req.user._id }).sort({ dueDate: 1 }).lean();
+    const result = await sendSummaryDigestEmail({
+      to: req.user.email,
+      userName: req.user.name,
+      emis,
+    });
+    return res.json({
+      success: true,
+      mode: result.mode,
+      previewUrl: result.previewUrl,
+      message:
+        result.mode === 'smtp'
+          ? `Payment alert digest sent to ${req.user.email}!`
+          : result.mode === 'ethereal_preview'
+            ? 'Test digest email generated! Click "Preview Email" to view it.'
+            : 'Digest alert logged in dev mode (SMTP not configured).',
+    });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+// POST /api/emi/run-sweep-now
+router.post('/run-sweep-now', protect, async (req, res, next) => {
+  try {
+    const summary = await runReminderSweep();
+    return res.json({
+      success: true,
+      summary,
+      message: `Checked ${summary.checked} payment(s), sent ${summary.emailsSent} alert email(s).`,
+    });
+  } catch (error) {
+    return next(error);
+  }
+});
+
 // POST /api/emi/:id/send-test-reminder
 router.post('/:id/send-test-reminder', protect, async (req, res, next) => {
   try {
@@ -120,10 +177,13 @@ router.post('/:id/send-test-reminder', protect, async (req, res, next) => {
     return res.json({
       success: true,
       mode: result.mode,
+      previewUrl: result.previewUrl,
       message:
         result.mode === 'smtp'
-          ? `Reminder email sent to ${req.user.email}.`
-          : `Reminder logged in dev mode (SMTP not configured).`,
+          ? `Reminder email sent to ${req.user.email}!`
+          : result.mode === 'ethereal_preview'
+            ? 'Test reminder email generated! Click "Preview Email" to inspect it.'
+            : `Reminder logged in dev mode (SMTP not configured).`,
     });
   } catch (error) {
     return next(error);

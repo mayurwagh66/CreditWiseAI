@@ -48,19 +48,19 @@ export const RegisterPage = () => {
         <Link to="/">
           <BrandLogo subtitle="Your Credit Growth Partner" showDivider />
         </Link>
-        <div className="max-w-md space-y-5">
-          <h1 className="text-4xl font-extrabold leading-tight">
+        <div className="max-w-xl space-y-7">
+          <h1 className="text-5xl xl:text-[54px] font-extrabold leading-[1.1] tracking-tight text-white">
             Build Smarter <span className="text-[#19e8e8]">Credit Habits</span> Starting Today.
           </h1>
-          <ul className="space-y-3 text-sm text-slate-300">
+          <ul className="space-y-4 text-base sm:text-[17px] font-medium text-slate-200/95">
             {[
               'Supports both existing credit users and first-time beginners',
               'Deterministic EMI, utilization, and interest calculators',
               'Honest, AI-explained insights grounded in your own data',
               'Free simulated demo report ready to explore immediately',
             ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#19e8e8] mt-0.5 shrink-0" />
+              <li key={item} className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#19e8e8] mt-1 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}

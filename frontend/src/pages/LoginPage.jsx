@@ -39,11 +39,11 @@ export const LoginPage = () => {
         <Link to="/">
           <BrandLogo subtitle="Your Credit Growth Partner" showDivider />
         </Link>
-        <div className="relative z-10 max-w-md">
-          <h1 className="text-4xl font-extrabold leading-tight">
+        <div className="relative z-10 max-w-xl">
+          <h1 className="text-5xl xl:text-[54px] font-extrabold leading-[1.1] tracking-tight text-white">
             Your Personal <span className="text-[#19e8e8]">Credit Health</span> Assistant.
           </h1>
-          <p className="mt-4 text-slate-300 leading-relaxed">
+          <p className="mt-5 text-base sm:text-[17px] text-slate-200/90 leading-relaxed">
             Log in to track your utilization, simulate life events, calculate repayment costs, and follow your 30-60-90
             day roadmap.
           </p>

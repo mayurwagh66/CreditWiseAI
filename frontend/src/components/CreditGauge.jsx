@@ -60,10 +60,20 @@ export const CreditScoreGauge = ({ score = null, label = 'Good', size = 180 }) =
         <div className="absolute inset-0 flex flex-col items-center justify-end pb-1">
           {hasScore ? (
             <>
-              <span className="text-[36px] leading-none font-extrabold text-slate-900 tracking-tight">
+              <span
+                className={`leading-none font-extrabold text-slate-900 tracking-tight ${
+                  size >= 240 ? 'text-[46px]' : 'text-[36px]'
+                }`}
+              >
                 {Math.round(clamped)}
               </span>
-              <span className={`mt-1.5 px-3 py-0.5 rounded-full text-xs font-bold ${badgeClass}`}>{label}</span>
+              <span
+                className={`mt-1.5 rounded-full font-bold ${badgeClass} ${
+                  size >= 240 ? 'px-4 py-0.5 text-xs' : 'px-3 py-0.5 text-xs'
+                }`}
+              >
+                {label}
+              </span>
             </>
           ) : (
             <>

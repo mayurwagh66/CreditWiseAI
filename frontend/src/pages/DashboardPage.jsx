@@ -4,6 +4,7 @@ import {
   AreaChart,
   Area,
   XAxis,
+  YAxis,
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
@@ -289,12 +290,12 @@ export const DashboardPage = () => {
                         </span>
                         <span className="text-[11px] text-slate-500">vs last month</span>
                       </div>
-                      <div className="h-[104px] w-full">
+                      <div className="h-[118px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
-                          <AreaChart data={scoreHistory} margin={{ top: 8, right: 6, left: 6, bottom: 0 }}>
+                          <AreaChart data={scoreHistory} margin={{ top: 20, right: 12, left: 12, bottom: 0 }}>
                             <defs>
                               <linearGradient id="scoreLineFill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#7c6cf0" stopOpacity={0.32} />
+                                <stop offset="5%" stopColor="#7c6cf0" stopOpacity={0.34} />
                                 <stop offset="95%" stopColor="#7c6cf0" stopOpacity={0.02} />
                               </linearGradient>
                             </defs>
@@ -302,8 +303,9 @@ export const DashboardPage = () => {
                               dataKey="month"
                               axisLine={false}
                               tickLine={false}
-                              tick={{ fontSize: 11, fill: '#64748b' }}
+                              tick={{ fontSize: 11, fill: '#64748b', fontWeight: 600 }}
                             />
+                            <YAxis hide domain={['dataMin - 6', 'dataMax + 6']} />
                             <Tooltip
                               contentStyle={{
                                 borderRadius: '10px',
@@ -317,7 +319,21 @@ export const DashboardPage = () => {
                               stroke="#6366f1"
                               strokeWidth={2.5}
                               fill="url(#scoreLineFill)"
-                              dot={{ r: 3, fill: '#6366f1' }}
+                              dot={{ r: 3.5, fill: '#ffffff', stroke: '#6366f1', strokeWidth: 2 }}
+                              label={({ x, y, value, index }) =>
+                                index === 0 || index === scoreHistory.length - 1 ? (
+                                  <text
+                                    x={x}
+                                    y={y - 9}
+                                    textAnchor="middle"
+                                    fill="#0f172a"
+                                    fontSize={10.5}
+                                    fontWeight={800}
+                                  >
+                                    {value}
+                                  </text>
+                                ) : null
+                              }
                             />
                           </AreaChart>
                         </ResponsiveContainer>

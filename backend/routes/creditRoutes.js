@@ -13,7 +13,9 @@ const { uploadReport, uploadDir } = require('../middleware/uploadMiddleware');
 const { getDummyCreditReport, listDemoReportProfiles } = require('../services/dummyCreditAPI');
 const { extractMetricsFromPdf, analyzeCreditData } = require('../services/creditAnalysisService');
 const { explainCreditReport } = require('../services/aiService');
+const { sendHighUtilizationAlertEmail } = require('../services/reminderService');
 const { calculateCashFlowBuffer, calculateFinancialHealthIndicator, calculateUtilization } = require('../utils/creditCalculations');
+const { loadUserProgressContext, enrichGoalWithDynamicProgress } = require('../services/goalProgressEngine');
 const { validateNonNegative, round2 } = require('../utils/validators');
 
 const router = express.Router();
@@ -91,6 +93,17 @@ router.post('/load-demo', protect, async (req, res, next) => {
 
     await saveRecommendations(req.user._id, report._id, analysis.recommendations);
     await User.findByIdAndUpdate(req.user._id, { journeyType: 'existing' });
+
+    // Non-blocking high utilization email alert when utilization > 50%
+    if (req.user.emailRemindersEnabled && analysis.creditUtilization > 50 && demo.creditLimit > 0) {
+      sendHighUtilizationAlertEmail({
+        to: req.user.email,
+        userName: req.user.name,
+        utilization: analysis.creditUtilization,
+        outstandingBalance: demo.outstandingBalance,
+        creditLimit: demo.creditLimit,
+      }).catch(() => {});
+    }
 
     return res.status(201).json({ success: true, report, analysis });
   } catch (error) {
@@ -174,6 +187,17 @@ router.post('/upload', protect, uploadReport.single('report'), async (req, res, 
 
     await saveRecommendations(req.user._id, report._id, analysis.recommendations);
     await User.findByIdAndUpdate(req.user._id, { journeyType: 'existing' });
+
+    // Non-blocking high utilization email alert when utilization > 50%
+    if (req.user.emailRemindersEnabled && analysis.creditUtilization > 50 && creditLimit > 0) {
+      sendHighUtilizationAlertEmail({
+        to: req.user.email,
+        userName: req.user.name,
+        utilization: analysis.creditUtilization,
+        outstandingBalance,
+        creditLimit,
+      }).catch(() => {});
+    }
 
     return res.status(201).json({
       success: true,
@@ -484,7 +508,9 @@ router.get('/dashboard', protect, async (req, res, next) => {
         upcomingEmis,
         overdueCount: emis.filter((e) => e.status === 'overdue').length,
         challenge,
-        activeGoal: goals[0] || null,
+        activeGoal: goals[0]
+          ? enrichGoalWithDynamicProgress(goals[0], await loadUserProgressContext(req.user._id))
+          : null,
         goalsCount: goals.length,
       },
     });

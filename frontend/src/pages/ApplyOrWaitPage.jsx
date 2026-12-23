@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Info,
   Clock,
+  RefreshCw,
 } from 'lucide-react';
 import DashboardLayout from '../layouts/DashboardLayout';
 import { useToast } from '../context/ToastContext';
@@ -16,15 +17,16 @@ export const ApplyOrWaitPage = () => {
   const { showToast } = useToast();
   const [form, setForm] = useState({
     loanAmount: 500000,
-    loanType: 'Car Loan',
+    loanType: 'Home Loan',
     monthlyIncome: 45000,
-    existingEMI: 18000,
-    creditUtilization: 70,
-    recentEnquiries: 3,
-    hasOverduePayments: true,
-    interestRatePercent: 10,
+    existingEMI: 0,
+    creditUtilization: 0,
+    recentEnquiries: 0,
+    hasOverduePayments: false,
+    interestRatePercent: 9.5,
     tenureMonths: 60,
   });
+  const [profileLoaded, setProfileLoaded] = useState(false);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -40,8 +42,40 @@ export const ApplyOrWaitPage = () => {
     }
   };
 
+  const syncFromProfile = async (notify = false) => {
+    try {
+      const res = await api.get('/credit/dashboard');
+      const dash = res.data?.data;
+      const kpis = dash?.kpis || {};
+      const report = dash?.report;
+      const assessment = dash?.assessment;
+
+      const nextForm = {
+        loanAmount: 500000,
+        loanType: 'Home Loan',
+        monthlyIncome: assessment?.monthlyIncome > 0 ? assessment.monthlyIncome : 45000,
+        existingEMI: Number(kpis.monthlyEMI || 0),
+        creditUtilization: Number(kpis.creditUtilization || 0),
+        recentEnquiries: Number(kpis.recentEnquiries || 0),
+        hasOverduePayments: Boolean(
+          (report?.overdueAccounts || 0) > 0 ||
+            (report?.missedPayments || 0) > 0 ||
+            (dash?.overdueCount || 0) > 0
+        ),
+        interestRatePercent: 9.5,
+        tenureMonths: 60,
+      };
+      setForm(nextForm);
+      setProfileLoaded(true);
+      await evaluate(nextForm);
+      if (notify) showToast('Synced fields from your live profile!');
+    } catch {
+      await evaluate();
+    }
+  };
+
   useEffect(() => {
-    evaluate();
+    syncFromProfile(false);
   }, []);
 
   const verdictStyle =
@@ -65,9 +99,23 @@ export const ApplyOrWaitPage = () => {
 
       <div className="grid lg:grid-cols-12 gap-5">
         <div className="lg:col-span-5 card-surface p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Clock className="w-5 h-5 text-emerald-600" /> Loan &amp; Profile Details
-          </h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Clock className="w-5 h-5 text-emerald-600" /> Loan &amp; Profile Details
+            </h2>
+            <button
+              type="button"
+              onClick={() => syncFromProfile(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[#5b3df5] text-[11px] font-bold transition"
+            >
+              <RefreshCw className="w-3 h-3" /> Sync Profile
+            </button>
+          </div>
+          {profileLoaded && (
+            <p className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-1.5">
+              Pre-filled from your latest uploaded report &amp; tracked EMIs. Adjust any value to test scenarios.
+            </p>
+          )}
 
           <div>
             <label className="block text-[11px] font-bold text-slate-600 mb-1">Loan Type</label>

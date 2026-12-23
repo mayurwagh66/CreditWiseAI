@@ -11,7 +11,7 @@
     @apply bg-[#f3f5fc] text-[#0b1024] font-medium antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-extrabold tracking-tight text-[#080d24];
+    @apply font-extrabold tracking-tight;
   }
 }
 

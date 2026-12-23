@@ -19,11 +19,9 @@ import {
   Bell,
   Menu,
   X,
-  ArrowRight,
   ChevronDown,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
-import { SidebarRocket } from '../components/Illustrations';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import { formatINR, formatDateShort } from '../utils/formatters';
@@ -162,33 +160,6 @@ export const DashboardLayout = ({ children }) => {
           <span>Logout</span>
         </button>
       </nav>
-
-      {/* Bottom Promo Card matching reference dashboard */}
-      <div className="p-3.5">
-        <div
-          onClick={() => {
-            setSidebarOpen(false);
-            navigate('/challenge');
-          }}
-          className="cursor-pointer rounded-2xl p-4 bg-gradient-to-br from-[#232b64] via-[#1c2254] to-[#171941] border border-indigo-400/20 hover:border-cyanbrand-400/40 transition-all relative overflow-hidden"
-        >
-          <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-indigo-500/20 blur-xl" />
-          <div className="relative z-10 flex flex-col">
-            <div className="mb-1">
-              <SidebarRocket />
-            </div>
-            <h4 className="text-white text-[14px] font-bold leading-snug">Improve Your Credit in 90 Days</h4>
-            <p className="text-[11px] text-slate-300/85 mt-1 leading-relaxed">
-              Follow a personalized plan and build a stronger financial future.
-            </p>
-            <div className="mt-3 flex justify-end">
-              <span className="w-7 h-7 rounded-full bg-white text-navy-850 flex items-center justify-center shadow">
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 

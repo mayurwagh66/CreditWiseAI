@@ -128,3 +128,28 @@ test('PDF parser handles fallback rupee glyphs, Indian commas, parenthetical ran
   assert.equal(parsed.missedPayments, 0);
   assert.equal(parsed.accounts.length, 3);
 });
+
+test('PDF parser handles Equifax-style value-before-label score, card utilization separation, and late markers', () => {
+  const equifaxText = `
+    DEMO • NOT VALID FICTIONAL SAMPLE • NOT AN OFFICIAL EQUIFAX CREDIT REPORT
+    680 Credit score band Illustrative / Fair
+    Total credit accounts4 Open accounts3 Closed accounts1
+    Total sanctioned / credit limitn12,00,000 Total current outstandingn8,42,500
+    Overdue amountn2,500 Recent credit enquiries (last 6 months)3
+    Demo National BankCredit cardAug 2022n1,00,000n72,000Open
+    Sample Housing FinanceHome loanJan 2023n10,00,000n7,20,000Open
+    Example Auto FinanceVehicle loanJun 2024n1,00,000n50,500Open
+    Demo Retail CreditConsumer durableMar 2021n50,000n0Closed
+    Credit card limitn1,00,000 Reported card balancen72,000 Utilization ratio72%
+    One 30-day late marker on the credit card. Two 30-day late markers.
+  `;
+  const parsed = parseCreditReportText(equifaxText);
+  assert.equal(parsed.creditScore, 680);
+  assert.equal(parsed.creditLimit, 100000);
+  assert.equal(parsed.outstandingBalance, 72000);
+  assert.equal(parsed.creditUtilization, 72);
+  assert.equal(parsed.activeLoans, 3);
+  assert.equal(parsed.recentEnquiries, 3);
+  assert.equal(parsed.missedPayments, 2);
+  assert.equal(parsed.accounts.length, 4);
+});

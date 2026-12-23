@@ -3,6 +3,7 @@ import {
   AreaChart,
   Area,
   XAxis,
+  YAxis,
   Tooltip,
   ResponsiveContainer,
   PieChart,
@@ -486,7 +487,7 @@ export const CreditAnalyzerPage = () => {
       {/* Row 2: Your Credit Score + Trend Chart | Credit Summary */}
       <div className="grid lg:grid-cols-12 gap-4 mb-4">
         {/* Your Credit Score */}
-        <div className="lg:col-span-7 card-surface p-5 flex flex-col justify-between">
+        <div className="lg:col-span-7 card-surface p-5 flex flex-col">
           <div className="flex items-center gap-1.5 mb-2">
             <h2 className="text-[16px] font-extrabold text-slate-900">Your Credit Score</h2>
             <span
@@ -503,17 +504,18 @@ export const CreditAnalyzerPage = () => {
             </span>
           </div>
 
+          <div className="flex-1 flex items-center">
           {hasReport && score !== null ? (
-            <div className="grid sm:grid-cols-12 gap-4 items-center">
+            <div className="w-full grid sm:grid-cols-12 gap-5 items-center pt-1">
               <div className="sm:col-span-6 flex justify-center">
-                <CreditScoreGauge score={score} label={scoreLabel} size={215} />
+                <CreditScoreGauge score={score} label={scoreLabel} size={285} />
               </div>
               <div className="sm:col-span-6">
                 {hasTrendHistory ? (
                   <>
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2.5 mb-2">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                        className={`px-3 py-1 rounded-full text-xs font-extrabold ${
                           (scoreChange ?? 0) >= 0
                             ? 'bg-emerald-100 text-emerald-700'
                             : 'bg-rose-100 text-rose-700'
@@ -522,23 +524,24 @@ export const CreditAnalyzerPage = () => {
                         {(scoreChange ?? 0) >= 0 ? '▲ +' : '▼ '}
                         {scoreChange ?? 0} pts
                       </span>
-                      <span className="text-xs text-slate-500 font-medium">vs last month</span>
+                      <span className="text-xs text-slate-500 font-semibold">vs last month</span>
                     </div>
-                    <div className="h-[135px] w-full">
+                    <div className="h-[195px] w-full">
                       <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={scoreHistory} margin={{ top: 18, right: 12, left: 12, bottom: 0 }}>
+                        <AreaChart data={scoreHistory} margin={{ top: 26, right: 18, left: 18, bottom: 2 }}>
                           <defs>
                             <linearGradient id="analyzerScoreFill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#7c5cf6" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="#7c5cf6" stopOpacity={0.02} />
+                              <stop offset="5%" stopColor="#7c5cf6" stopOpacity={0.35} />
+                              <stop offset="95%" stopColor="#7c5cf6" stopOpacity={0.03} />
                             </linearGradient>
                           </defs>
                           <XAxis
                             dataKey="month"
                             axisLine={false}
                             tickLine={false}
-                            tick={{ fontSize: 11, fill: '#64748b', fontWeight: 500 }}
+                            tick={{ fontSize: 12, fill: '#475569', fontWeight: 700 }}
                           />
+                          <YAxis hide domain={['dataMin - 5', 'dataMax + 5']} />
                           <Tooltip
                             contentStyle={{
                               borderRadius: '10px',
@@ -550,9 +553,23 @@ export const CreditAnalyzerPage = () => {
                             type="monotone"
                             dataKey="score"
                             stroke="#6849ea"
-                            strokeWidth={2.5}
+                            strokeWidth={3}
                             fill="url(#analyzerScoreFill)"
-                            dot={{ r: 3.5, fill: '#ffffff', stroke: '#6849ea', strokeWidth: 2 }}
+                            dot={{ r: 4, fill: '#ffffff', stroke: '#6849ea', strokeWidth: 2.5 }}
+                            label={({ x, y, value, index }) =>
+                              index === 0 || index === scoreHistory.length - 1 ? (
+                                <text
+                                  x={x}
+                                  y={y - 11}
+                                  textAnchor="middle"
+                                  fill="#080d24"
+                                  fontSize={12}
+                                  fontWeight={800}
+                                >
+                                  {value}
+                                </text>
+                              ) : null
+                            }
                           />
                         </AreaChart>
                       </ResponsiveContainer>
@@ -583,6 +600,7 @@ export const CreditAnalyzerPage = () => {
               </div>
             </div>
           )}
+          </div>
         </div>
 
         {/* Credit Summary */}

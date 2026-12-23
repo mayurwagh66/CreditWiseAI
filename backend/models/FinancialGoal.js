@@ -31,7 +31,15 @@ const financialGoalSchema = new mongoose.Schema(
     },
     goalType: {
       type: String,
-      enum: ['home_loan', 'car_loan', 'reduce_utilization', 'build_habits', 'first_credit_card'],
+      enum: [
+        'home_loan',
+        'car_loan',
+        'personal_loan',
+        'credit_card_upgrade',
+        'reduce_utilization',
+        'build_habits',
+        'first_credit_card',
+      ],
       required: true,
     },
     title: { type: String, required: true },

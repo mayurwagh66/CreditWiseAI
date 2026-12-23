@@ -180,3 +180,94 @@ export const NewUserStepsArt = () => (
     <circle cx="128" cy="21" r="2.8" fill="#4c1d95" />
   </svg>
 );
+
+export const GoalHeroHouseTarget = () => (
+  <svg viewBox="0 0 260 150" className="w-[210px] sm:w-[235px] h-auto shrink-0 select-none" fill="none">
+    <defs>
+      <linearGradient id="ghRoof" x1="60" y1="58" x2="150" y2="18" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#475569" />
+        <stop offset="1" stopColor="#1e293b" />
+      </linearGradient>
+      <linearGradient id="ghTarget" x1="150" y1="50" x2="225" y2="130" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#9333ea" />
+        <stop offset="1" stopColor="#4f46e5" />
+      </linearGradient>
+      <linearGradient id="ghCoin" x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#fde047" />
+        <stop offset="1" stopColor="#f59e0b" />
+      </linearGradient>
+      <filter id="ghShadow" x="-15%" y="-15%" width="135%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#312e81" floodOpacity="0.18" />
+      </filter>
+    </defs>
+
+    {/* Ground shadow */}
+    <ellipse cx="132" cy="134" rx="108" ry="11" fill="#c7d2fe" opacity="0.55" />
+
+    {/* Trees left */}
+    <rect x="44" y="102" width="6" height="28" rx="2" fill="#78350f" opacity="0.65" />
+    <circle cx="47" cy="94" r="18" fill="#4ade80" />
+    <circle cx="38" cy="100" r="12" fill="#22c55e" />
+    <circle cx="28" cy="116" r="10" fill="#86efac" />
+
+    {/* House */}
+    <g filter="url(#ghShadow)">
+      <rect x="74" y="66" width="90" height="62" rx="4" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.5" />
+      <path d="M58 72 L119 20 L180 72 Z" fill="url(#ghRoof)" />
+      <rect x="138" y="30" width="12" height="20" rx="2" fill="#334155" />
+      {/* Warm lit windows */}
+      <rect x="88" y="80" width="18" height="16" rx="2.5" fill="#fef08a" stroke="#cbd5e1" strokeWidth="1.2" />
+      <rect x="132" y="80" width="18" height="16" rx="2.5" fill="#fef08a" stroke="#cbd5e1" strokeWidth="1.2" />
+      {/* Door */}
+      <rect x="111" y="92" width="16" height="36" rx="2.5" fill="#f59e0b" />
+      <circle cx="123" cy="111" r="1.6" fill="#78350f" />
+    </g>
+
+    {/* Gold Coins stack */}
+    <g>
+      <ellipse cx="154" cy="126" rx="14" ry="5" fill="#d97706" />
+      <ellipse cx="154" cy="121" rx="14" ry="5" fill="url(#ghCoin)" />
+      <ellipse cx="154" cy="116" rx="14" ry="5" fill="#f59e0b" />
+      <ellipse cx="154" cy="111" rx="14" ry="5" fill="url(#ghCoin)" />
+      <ellipse cx="136" cy="128" rx="11" ry="4" fill="#d97706" />
+      <ellipse cx="136" cy="124" rx="11" ry="4" fill="url(#ghCoin)" />
+    </g>
+
+    {/* Target Bullseye */}
+    <g filter="url(#ghShadow)">
+      <circle cx="196" cy="94" r="36" fill="url(#ghTarget)" />
+      <circle cx="196" cy="94" r="27" fill="#ffffff" />
+      <circle cx="196" cy="94" r="18" fill="#a855f7" />
+      <circle cx="196" cy="94" r="10" fill="#ffffff" />
+      <circle cx="196" cy="94" r="5" fill="#5b21b6" />
+      {/* Arrow */}
+      <line x1="238" y1="54" x2="198" y2="92" stroke="#1e293b" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M236 52 L245 48 L240 58 Z" fill="#6366f1" />
+      <path d="M229 59 L235 48 L227 52 Z" fill="#4f46e5" />
+    </g>
+  </svg>
+);
+
+export const GoalCardCalendar = () => (
+  <svg viewBox="0 0 80 80" className="w-16 h-16 shrink-0 select-none" fill="none">
+    <defs>
+      <linearGradient id="gcTop" x1="12" y1="18" x2="64" y2="34" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#818cf8" />
+        <stop offset="1" stopColor="#6366f1" />
+      </linearGradient>
+    </defs>
+    <g transform="rotate(-6 40 40)">
+      <rect x="12" y="18" width="52" height="46" rx="9" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+      <path d="M12 27C12 22 16 18 21 18H55C60 18 64 22 64 27V33H12V27Z" fill="url(#gcTop)" />
+      <rect x="22" y="12" width="5" height="10" rx="2.5" fill="#4f46e5" />
+      <rect x="49" y="12" width="5" height="10" rx="2.5" fill="#4f46e5" />
+      {[0, 1, 2, 3].map((c) =>
+        [0, 1].map((r) => (
+          <rect key={`${c}-${r}`} x={19 + c * 10} y={40 + r * 9} width="6" height="5" rx="1.5" fill="#e0e7ff" />
+        ))
+      )}
+    </g>
+    <circle cx="61" cy="58" r="12" fill="#22c55e" stroke="#ffffff" strokeWidth="2.5" />
+    <path d="M56 58.2L59.5 61.7L66.2 54.8" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
