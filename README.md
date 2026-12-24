@@ -6,12 +6,8 @@
 
 An AI-powered full-stack MERN platform for credit health analysis, early risk prevention, financial simulations, and live data-driven improvement plans.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-creditwiseai--neon.vercel.app-6849ea?style=for-the-badge&logo=vercel&logoColor=white)](https://creditwiseai-neon.vercel.app)
-[![MERN Stack](https://img.shields.io/badge/Stack-MERN-0f172a?style=for-the-badge&logo=react&logoColor=61dafb)](https://github.com/mayurwagh66/CreditWiseAI)
-[![MongoDB Atlas](https://img.shields.io/badge/Database-MongoDB_Atlas-16a34a?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
-[![Google Gemini](https://img.shields.io/badge/AI-Gemini_3.5_Flash_Lite-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-
-**[Live App](https://creditwiseai-neon.vercel.app)** · **[Product Specification (`doc.md`)](./doc.md)** · **[Project Presentation (`PPTX`)](./MayurWagh_CreditWise_AI.pptx)**
+[![Live Website](https://img.shields.io/badge/Live_Website-creditwiseai--neon.vercel.app-6849ea?style=for-the-badge&logo=vercel&logoColor=white)](https://creditwiseai-neon.vercel.app)
+[![Project PPT](https://img.shields.io/badge/Project_PPT-Download_Presentation-0f172a?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](./MayurWagh_CreditWise_AI.pptx)
 
 </div>
 
