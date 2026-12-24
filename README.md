@@ -7,7 +7,10 @@
 An AI-powered full-stack MERN platform for credit health analysis, early risk prevention, financial simulations, and live data-driven improvement plans.
 
 [![Live Website](https://img.shields.io/badge/Live_Website-creditwiseai--neon.vercel.app-6849ea?style=for-the-badge&logo=vercel&logoColor=white)](https://creditwiseai-neon.vercel.app)
-[![Project PPT](https://img.shields.io/badge/Project_PPT-Download_Presentation-0f172a?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](./MayurWagh_CreditWise_AI.pptx)
+[![Project PPT](https://img.shields.io/badge/Project_PPT-Presentation-0f172a?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](./MayurWagh_CreditWise_AI.pptx)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-Watch_Now-ef4444?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1B2dIQC_GaBz5KC6p3xnwsHCQU_yMGALH/view)
+
+**Demo Video:** https://drive.google.com/file/d/1B2dIQC_GaBz5KC6p3xnwsHCQU_yMGALH/view
 
 </div>
 
