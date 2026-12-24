@@ -1,19 +1,47 @@
+<div align="center">
+
 # CreditWise AI
 
-**Understand Your Credit. Improve Your Financial Future.**
+### **Understand Your Credit. Improve Your Financial Future.**
 
-**Live Deployed Link:** [https://creditwiseai-neon.vercel.app](https://creditwiseai-neon.vercel.app)
+An AI-powered full-stack MERN platform for credit health analysis, early risk prevention, financial simulations, and live data-driven improvement plans.
 
-CreditWise AI is a full-stack MERN financial guidance platform that helps users understand their credit health, identify financial pressure early, avoid costly repayment mistakes, simulate decisions, and follow live data-driven improvement plans.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-creditwiseai--neon.vercel.app-6849ea?style=for-the-badge&logo=vercel&logoColor=white)](https://creditwiseai-neon.vercel.app)
+[![MERN Stack](https://img.shields.io/badge/Stack-MERN-0f172a?style=for-the-badge&logo=react&logoColor=61dafb)](https://github.com/mayurwagh66/CreditWiseAI)
+[![MongoDB Atlas](https://img.shields.io/badge/Database-MongoDB_Atlas-16a34a?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![Google Gemini](https://img.shields.io/badge/AI-Gemini_3.5_Flash_Lite-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
-> **Core Principle:** Every financial calculation (credit utilization, EMI, minimum-due repayment loops, cash-flow stress, rule-based loan readiness, dynamic goal progress, and 30-60-90 day program tracking) runs **deterministically on the backend**. **Google Gemini (`gemini-3.5-flash-lite`)** is called exclusively from the backend to explain verified numbers and provide educational guidance. Simulated demo reports are clearly labeled `SIMULATED_DEMO` / `Simulated Sample PDF` and are never presented as official CIBIL, Experian, Equifax, or CRIF reports.
-<img width="1837" height="872" alt="image" src="https://github.com/user-attachments/assets/063d9919-ef00-41df-b74d-20448e5fa85b" />
-<img width="1877" height="868" alt="image" src="https://github.com/user-attachments/assets/f521d77c-e3b2-4d1d-8658-7c63c472d4c7" />
-<img width="1871" height="897" alt="image" src="https://github.com/user-attachments/assets/b428ed1d-af0d-43e4-8f3f-7ce9b10cdf92" />
-<img width="1865" height="872" alt="image" src="https://github.com/user-attachments/assets/dbe3c3d3-c696-4c51-a024-b72c1eb7c70e" />
-<img width="1476" height="876" alt="image" src="https://github.com/user-attachments/assets/b62da2da-4af1-43a0-a683-e0cd1f364694" />
-<img width="1865" height="887" alt="image" src="https://github.com/user-attachments/assets/e770287c-01be-43e1-8fd2-3280f786323e" />
+**[Live App](https://creditwiseai-neon.vercel.app)** · **[Product Specification (`doc.md`)](./doc.md)** · **[Project Presentation (`PPTX`)](./MayurWagh_CreditWise_AI.pptx)**
 
+</div>
+
+---
+
+## Overview
+
+**CreditWise AI** goes beyond static credit-score dashboards. Built for both **existing credit users** and **first-time credit builders**, it analyzes credit reports, highlights financial stress before missed payments happen, calculates real repayment costs, evaluates loan readiness, and tracks dynamic 30–60–90 day improvement progress from live MongoDB data.
+
+> [!IMPORTANT]
+> **Deterministic Math + Grounded AI Principle:** Every financial calculation (credit utilization, EMI, minimum-due repayment loops, cash-flow stress, rule-based loan readiness, dynamic goal progress, and 30–60–90 day program tracking) runs **deterministically on the backend**. **Google Gemini (`gemini-3.5-flash-lite`)** is called exclusively server-side to explain verified numbers and provide educational guidance — never to invent scores or perform unaudited math. Simulated demo reports are clearly labeled `SIMULATED_DEMO` / `Simulated Sample PDF` and are never presented as official CIBIL, Experian, Equifax, or CRIF reports.
+
+### At a Glance
+
+| Pillar | What You Get |
+| :--- | :--- |
+| **Honest Credit Analysis** | Upload credit report PDFs (or explore simulated demo profiles) with score gauges, debt breakdowns, account tables, and `No established credit history` protection for beginners. |
+| **Interactive Simulators** | Test utilization changes (*What-If Simulator*), 6 life-event cash-flow shocks (*Risk Early Warning*), and exact minimum-due interest traps (*Minimum Due Calculator*). |
+| **Smart Decisioning** | Auto-synced **Apply or Wait?** loan readiness engine (`APPLY` / `FIX FIRST` / `WAIT`) with live EMI-to-income ratios and multi-tenure comparisons. |
+| **Live Guidance & Alerts** | Dynamic zero-todo **Goal Mode**, **30–60–90 Day Improvement Program**, **Gemini AI Coach**, and branded **Nodemailer + Cron Email Alerts**. |
+
+---
+
+## Screenshots
+
+| | |
+| :---: | :---: |
+| <img alt="CreditWise AI Screenshot 1" src="https://github.com/user-attachments/assets/063d9919-ef00-41df-b74d-20448e5fa85b" /> | <img alt="CreditWise AI Screenshot 2" src="https://github.com/user-attachments/assets/f521d77c-e3b2-4d1d-8658-7c63c472d4c7" /> |
+| <img alt="CreditWise AI Screenshot 3" src="https://github.com/user-attachments/assets/b428ed1d-af0d-43e4-8f3f-7ce9b10cdf92" /> | <img alt="CreditWise AI Screenshot 4" src="https://github.com/user-attachments/assets/dbe3c3d3-c696-4c51-a024-b72c1eb7c70e" /> |
+| <img alt="CreditWise AI Screenshot 5" src="https://github.com/user-attachments/assets/b62da2da-4af1-43a0-a683-e0cd1f364694" /> | <img alt="CreditWise AI Screenshot 6" src="https://github.com/user-attachments/assets/e770287c-01be-43e1-8fd2-3280f786323e" /> |
 
 ---
 
