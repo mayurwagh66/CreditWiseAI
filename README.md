@@ -6,6 +6,7 @@ CreditWise AI is a full-stack MERN financial guidance platform that helps users 
 
 > **Core Principle:** Every financial calculation (credit utilization, EMI, minimum-due repayment loops, cash-flow stress, rule-based loan readiness, dynamic goal progress, and 30-60-90 day program tracking) runs **deterministically on the backend**. **Google Gemini (`gemini-3.5-flash-lite`)** is called exclusively from the backend to explain verified numbers and provide educational guidance. Simulated demo reports are clearly labeled `SIMULATED_DEMO` / `Simulated Sample PDF` and are never presented as official CIBIL, Experian, Equifax, or CRIF reports.
 <img width="1837" height="872" alt="image" src="https://github.com/user-attachments/assets/063d9919-ef00-41df-b74d-20448e5fa85b" />
+<img width="1877" height="868" alt="image" src="https://github.com/user-attachments/assets/f521d77c-e3b2-4d1d-8658-7c63c472d4c7" />
 
 ---
 
