@@ -12,7 +12,8 @@ CreditWise AI is a full-stack MERN financial guidance platform that helps users 
 <img width="1871" height="897" alt="image" src="https://github.com/user-attachments/assets/b428ed1d-af0d-43e4-8f3f-7ce9b10cdf92" />
 <img width="1865" height="872" alt="image" src="https://github.com/user-attachments/assets/dbe3c3d3-c696-4c51-a024-b72c1eb7c70e" />
 <img width="1476" height="876" alt="image" src="https://github.com/user-attachments/assets/b62da2da-4af1-43a0-a683-e0cd1f364694" />
-![Uploading image.png…]()
+<img width="1865" height="887" alt="image" src="https://github.com/user-attachments/assets/e770287c-01be-43e1-8fd2-3280f786323e" />
+
 
 ---
 
