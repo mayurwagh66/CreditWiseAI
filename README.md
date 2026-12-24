@@ -2,6 +2,8 @@
 
 **Understand Your Credit. Improve Your Financial Future.**
 
+**Live Deployed Link:** [https://creditwiseai-neon.vercel.app](https://creditwiseai-neon.vercel.app)
+
 CreditWise AI is a full-stack MERN financial guidance platform that helps users understand their credit health, identify financial pressure early, avoid costly repayment mistakes, simulate decisions, and follow live data-driven improvement plans.
 
 > **Core Principle:** Every financial calculation (credit utilization, EMI, minimum-due repayment loops, cash-flow stress, rule-based loan readiness, dynamic goal progress, and 30-60-90 day program tracking) runs **deterministically on the backend**. **Google Gemini (`gemini-3.5-flash-lite`)** is called exclusively from the backend to explain verified numbers and provide educational guidance. Simulated demo reports are clearly labeled `SIMULATED_DEMO` / `Simulated Sample PDF` and are never presented as official CIBIL, Experian, Equifax, or CRIF reports.
